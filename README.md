@@ -27,5 +27,5 @@ now we have 5 functions in this program:
 2. void startUp - this is a function that runs at the beginning of the program what it basically does is read from the files dish.txt and topping.txt and inputs all of the data into the memory. It puts them into 2 vectors menu and topping. Also this function will stop the program if one of the files is empty or non existent.
 3. foodSelection - this function lets the user select from all of the dishes in memory and asks them which he would like to add to the order vector, now based on the dish if its a side or main it will allow the user to pick a topping if they would like to. This vector always asks the user to specify the quantity of the dish.
 4. toppingChoice - lets the user specify which topping they would like on their dish.
-5. modifyOrder
+5. modifyOrder - The Modify Order function allows customers to edit their current orders. Customers can change the meal quantity, update toppings, remove meals, or go back to the previous menu. The program updates the order and displays a confirmation message after each modification. 
 
