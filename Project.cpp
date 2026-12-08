@@ -41,6 +41,7 @@ void modifyOrder(vector<Dish>& order, vector<Topping>& topping);
 
 int main()
 {
+ cout << "==== WELCOME TO THE BEST RESTURANT ====" << endl;
  vector<Dish> menu; //all dishes
  vector<Dish> order; // the current order
  vector<Topping> topping; // all toppings
