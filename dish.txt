@@ -2,5 +2,3 @@ Burger 32.00 0
 Fries 12.00 1
 Sandwich 15.00 0
 Kabsa 20.00 0
-Pasta 23.00 0
-miranda 2.00 1
