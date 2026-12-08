@@ -1,7 +1,5 @@
 # ResturantOrderingSystem
 
-
-
 Code Documentation
 
 This project inculdes these libraries:
