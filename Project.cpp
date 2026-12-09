@@ -333,6 +333,5 @@ void modifyOrder(vector<Dish>& order,vector<Topping>& topping)
     case 4:
       cout << "Goodbye!";
       break;
-
   }
 }
