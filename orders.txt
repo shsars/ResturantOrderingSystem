@@ -1,0 +1,6 @@
+Order Number: 1
+Order ID: ORD-20261213-1
+Time: 2026-12-13 12:28:07
+  2 x Sandwich + spicy = 34.00 SAR 
+Total: 34.00 SAR 
+-------------------------
