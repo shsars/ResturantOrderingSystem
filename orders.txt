@@ -1,1 +1,22 @@
 
+Order Number: 1
+Order ID: ORD-20261213-1
+Time: 2026-12-13 17:21:28
+  1 x Burger + ketchup = 33.00 SAR 
+  1 x Fries = 12.00 SAR 
+Total: 45.00 SAR 
+-------------------------
+Order Number: 2
+Order ID: ORD-20261213-2
+Time: 2026-12-13 17:25:48
+  12 x Burger + ketchup = 396.00 SAR 
+  41 x Fries = 492.00 SAR 
+Total: 888.00 SAR 
+-------------------------
+Order Number: 3
+Order ID: ORD-20261213-3
+Time: 2026-12-13 17:26:03
+  4 x Fries = 48.00 SAR 
+  12 x Kabsa = 240.00 SAR 
+Total: 288.00 SAR 
+-------------------------
