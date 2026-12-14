@@ -435,7 +435,9 @@ void saveOrder(float total)
   file << fixed << setprecision(2);
   file << "Order Number: " << orderNumber << endl;
   file << "Order ID: " << orderID << endl;
-  file << "Time: " << put_time(t,"%Y-%m-%d %H:%M:%S") << endl;
+  char timeText[20];
+  strftime(timeText, sizeof(timeText), "%Y-%m-%d %H:%M:%S", t);
+  file << "Time: " << timeText << endl;
 
   for (size_t i = 0; i < order.size(); i++)
   {
