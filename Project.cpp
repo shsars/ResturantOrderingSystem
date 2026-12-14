@@ -34,32 +34,35 @@ vector<Dish> menu;       // all dishes
 vector<Dish> order;
 vector<Topping> topping; 
 
-// turns enum into an actual string to be printed
 string getCategoryName(DishCategories category);
-// gets the dishs and toppings for the txt file into vectors
+
 void startUp();
-// is the food selection function prints food list and lets user choose foods to put in their order vector
+
+void printMenu();
+void printTopping();
+
 void foodSelection();
-// lets you choose a topping
+
 void toppingChoices(Dish &dish);
-// modifyorder
-void modifyOrder(vector<Dish> &order, vector<Topping> &topping);
-// saveOrder function to save the order to a file and generate an order ID.
-void saveOrder(const vector<Dish> &order, float total);
+
+void modifyOrder();
+
+void saveOrder(float total);
 
 void editTxtFiles();
-
+//all functions under it are called by it
 void editDishMenu();
 void editDish();
 void addDish();
 void delDish();
-
+// all functions under it are called by it
 void editToppingMenu();
 void editTopping();
 void addTopping();
 void delTopping();
 
 void updateTxtFiles();
+
 int main()
 {
   cout << "==== WELCOME TO THE BEST RESTURANT ====" << endl;
@@ -230,7 +233,7 @@ void foodSelection()
       cin >> modify;
       if (modify == '1')
       {
-        modifyOrder(order, topping);
+        modifyOrder();
       }
       else if (modify != '2')
         cout << "Invalid choice. enter 1 or 2.\n";
@@ -256,7 +259,7 @@ void foodSelection()
     }
 
     cout << "Total order price: " << orderPrice << " SAR" << endl;
-    saveOrder(order, orderPrice);
+    saveOrder(orderPrice);
   }
   else
     cout << "\nyou haven't ordered anything." << endl;
@@ -274,9 +277,9 @@ void toppingChoices(Dish &dish)
     cout << " | Price: " << topping[i].price << endl;
   }
 
-  cout << "Enter choice: ";
+  cout << "Enter choice or 0 to leave: ";
 
-  while (!(cin >> choice) || choice > topping.size() || choice <= 0)
+  while (!(cin >> choice) || choice > topping.size() || choice < 0)
   {
     cin.clear();
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
@@ -284,13 +287,13 @@ void toppingChoices(Dish &dish)
   }
   int index = choice - 1;
 
-  if (index >= 0 && index < topping.size())
+  if (index > 0 && index < topping.size())
   {
     dish.topping.name = topping[index].name;
     dish.topping.price = topping[index].price;
   }
 }
-void modifyOrder(vector<Dish> &order, vector<Topping> &topping)
+void modifyOrder()
 {
 
   int choice;
@@ -383,7 +386,7 @@ int getNextOrderNumber()
   return count + 1;
 }
 
-void saveOrder(const vector<Dish> &order, float total)
+void saveOrder(float total)
 {
   int orderNumber = getNextOrderNumber();
 

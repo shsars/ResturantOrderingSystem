@@ -18,3 +18,15 @@ Time: 2026-12-14 11:58:00
   1 x Fries = 12.00 SAR 
 Total: 507.00 SAR 
 -------------------------
+Order Number: 4
+Order ID: ORD-20261214-4
+Time: 2026-12-14 19:55:32
+  132 x Burger = 4224.00 SAR 
+Total: 4224.00 SAR 
+-------------------------
+Order Number: 5
+Order ID: ORD-20261214-5
+Time: 2026-12-14 19:57:21
+  1 x Burger = 32.00 SAR 
+Total: 32.00 SAR 
+-------------------------
