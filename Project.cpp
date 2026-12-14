@@ -553,7 +553,7 @@ void editDish()
       case 1:
         {
         string newName;
-        cout << "Please enter a new name for the dish(one word): ";
+        cout << "Please enter a new name for the dish: ";
         cin.ignore();
         getline(cin, newName);
         menu[index].name = newName;
@@ -594,7 +594,7 @@ void editDish()
 void addDish()
 {
   Dish newDish;
-  cout << "Please enter the name of the dish(one word): ";
+  cout << "Please enter the name of the dish: ";
   cin.ignore();
   getline(cin, newDish.name);
   cout << "Please enter the price of the dish: ";
@@ -735,7 +735,7 @@ void editTopping()
        case 1:
          {
          string newName;
-         cout << "Please enter a new name for the dish(one word): ";
+         cout << "Please enter a new name for the dish: ";
          cin.ignore();
          getline(cin, newName);
          topping[index].name = newName;
@@ -759,7 +759,7 @@ void editTopping()
 void addTopping()
 {
   Topping toppingNew;
-  cout << "Please enter the name of the topping(one word): ";
+  cout << "Please enter the name of the topping: ";
   cin.ignore();
   getline(cin, toppingNew.name);
   cout << "Please enter the price of the topping: ";
