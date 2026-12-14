@@ -788,7 +788,6 @@ void delTopping()
  int index = option - 1;
  topping.erase(topping.begin() + index);
 }
-
 void updateTxtFiles()
 {
   ofstream write("dish.txt", ios::trunc);
@@ -801,3 +800,4 @@ void updateTxtFiles()
     write << t.name << "," << t.price << endl;
   write.close();
 }
+
