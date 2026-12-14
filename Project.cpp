@@ -465,7 +465,7 @@ void editDishTxt()
         }
         break;
     }
-  }while(option != 3);
+  }while(choice != 3);
 
  
 }
