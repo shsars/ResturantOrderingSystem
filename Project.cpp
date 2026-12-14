@@ -6,7 +6,7 @@
 #include <limits> // to ignore a cin for numeric limits basically means to infinite and beyond
 #include <ctime>  // to get the exact time of the order
 #include <string> // to use string class
-
+#include <sstream>
 using namespace std;
 
 enum DishCategories
@@ -37,6 +37,7 @@ vector<Topping> topping;
 string getCategoryName(DishCategories category);
 
 void startUp();
+void splitWords();
 
 void printMenu();
 void printTopping();
@@ -106,10 +107,6 @@ string getCategoryName(DishCategories category)
 
 void startUp()
 {
-  string name;
-  float price = 0.0;
-  int category;
-  Dish newDish;
   Topping newTopping;
 
   ifstream read("dish.txt");
@@ -118,11 +115,23 @@ void startUp()
     cout << "==========ERROR OPENING DISH FILE==========";
     exit(-1);
   }
-  while (read >> name >> price >> category)
+  string line;
+  while (getline(read, line))
   {
 
+    stringstream ss(line);
+    string name;
+    string priceTxt;
+    string categoryTxt;
+
+    getline(ss, name, ',');
+    getline(ss, priceTxt, ',');
+    getline(ss, categoryTxt, ',');
+
+    Dish newDish;
     newDish.name = name;
-    newDish.price = price;
+    newDish.price = stof(priceTxt);
+    int category = stoi(categoryTxt);
 
     if (category == Main)
       newDish.category = Main;
@@ -145,11 +154,17 @@ void startUp()
     cout << "========== ERROR OPENING TOPPINGS FILE ==========";
     exit(-1);
   }
-  while (read >> name >> price)
+  while (getline(read, line))
   {
+    stringstream ss(line);
+    string name;
+    string priceTxt;
+
+    getline(ss, name, ',');
+    getline(ss, priceTxt, ',');
 
     newTopping.name = name;
-    newTopping.price = price;
+    newTopping.price = stof(priceTxt);
 
     topping.push_back(newTopping);
   }
@@ -157,6 +172,7 @@ void startUp()
   read.close();
 
 }
+
 
 void foodSelection()
 {
@@ -538,7 +554,8 @@ void editDish()
         {
         string newName;
         cout << "Please enter a new name for the dish(one word): ";
-        cin >> newName;
+        cin.ignore();
+        getline(cin, newName);
         menu[index].name = newName;
         }
         break;
@@ -578,7 +595,8 @@ void addDish()
 {
   Dish newDish;
   cout << "Please enter the name of the dish(one word): ";
-  cin >> newDish.name;
+  cin.ignore();
+  getline(cin, newDish.name);
   cout << "Please enter the price of the dish: ";
   while(!(cin >> newDish.price) || newDish.price <= 0)
   {
@@ -615,12 +633,12 @@ void delDish()
  int option;
  cout << "\n\n= CURRENT MENU OPTIONS ==\n";
  for (int i = 0; i < menu.size(); i++)
-   {
-     cout << fixed << showpoint << setprecision(2);
-     cout << i + 1 << ". " << "Name: " << menu[i].name;
-     cout << " | Price: " << menu[i].price << " SAR";
-     cout << " | Category: " << getCategoryName(menu[i].category) << endl;
-   }
+ {
+    cout << fixed << showpoint << setprecision(2);
+    cout << i + 1 << ". " << "Name: " << menu[i].name;
+    cout << " | Price: " << menu[i].price << " SAR";
+    cout << " | Category: " << getCategoryName(menu[i].category) << endl;
+ }
  cout << "Which dish would you like to delete\n";
  cout << "Enter dish number: ";
  while (!(cin >> option) || option < 1 || option > menu.size())
@@ -718,7 +736,8 @@ void editTopping()
          {
          string newName;
          cout << "Please enter a new name for the dish(one word): ";
-         cin >> newName;
+         cin.ignore();
+         getline(cin, newName);
          topping[index].name = newName;
          }
          break;
@@ -741,7 +760,8 @@ void addTopping()
 {
   Topping toppingNew;
   cout << "Please enter the name of the topping(one word): ";
-  cin >> toppingNew.name;
+  cin.ignore();
+  getline(cin, toppingNew.name);
   cout << "Please enter the price of the topping: ";
   while(!(cin >> toppingNew.price) || toppingNew.price <= 0)
   {
@@ -784,11 +804,11 @@ void updateTxtFiles()
 {
   ofstream write("dish.txt", ios::trunc);
   for (Dish dish : menu)
-    write << dish.name << " " << dish.price << " " << dish.category << endl;
+    write << dish.name << "," << dish.price << "," << dish.category << endl;
   write.close();
 
   write.open("topping.txt", ios::trunc);
   for (Topping t : topping)
-    write << t.name << " " << t.price << endl;
+    write << t.name << "," << t.price << endl;
   write.close();
 }
