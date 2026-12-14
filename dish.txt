@@ -1,4 +1,1 @@
-Burger 32.00 0
-Fries 12.00 1
-Sandwich 15.00 0
-Kabsa 20.00 0
+Burger 32 0

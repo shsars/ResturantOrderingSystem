@@ -1,3 +1,1 @@
-spicy 2.00
-ketchup 1.00
-
+ketchup 1

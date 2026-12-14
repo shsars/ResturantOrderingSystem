@@ -59,14 +59,28 @@ void editTopping();
 void addTopping();
 void delTopping();
 
+void updateTxtFiles();
 int main()
 {
   cout << "==== WELCOME TO THE BEST RESTURANT ====" << endl;
-  vector<Dish> menu;       // all dishes
-  vector<Dish> order;      // the current order
-  vector<Topping> topping; // all toppings
   startUp();
   editTxtFiles();
+  while (menu.empty() || topping.empty())
+  {
+    cout << "\n=====WARNING=====\n";
+    cout << (menu.empty() ? "Menu is empty" : "Menu is fine" ) << endl;
+    cout << (topping.empty() ? "Toppings is empty" : "Toppings is fine" ) << endl;
+    cout << "=====WARNING=====\n";
+    for (int i = 0; i < menu.size(); i++)
+    {
+      cout << fixed << showpoint << setprecision(2);
+      cout << i + 1 << ". " << "Name: " << menu[i].name;
+      cout << " | Price: " << menu[i].price << " SAR";
+      cout << " | Category: " << getCategoryName(menu[i].category) << endl;
+    }
+    editTxtFiles();
+  }
+  updateTxtFiles();
   foodSelection();
 
   return 0;
@@ -472,6 +486,11 @@ void editDishMenu()
 
 void editDish()
 {
+ if (menu.empty())
+ {
+   cout << "\n\nMenu are empty.";
+   return;
+ }
  int option;
  cout << "\n= CURRENT MENU OPTIONS ==\n";
  for (int i = 0; i < menu.size(); i++)
@@ -503,7 +522,7 @@ void editDish()
     cout << "4. exit\n";
     cout << "Enter choice: ";
     
-    while (!(cin >> choice) || option < 1 || option > 4 )
+    while (!(cin >> choice) || choice < 1 || choice > 4 )
     {
       cin.clear();
       cin.ignore(numeric_limits<streamsize>::max(), '\n');
@@ -558,7 +577,12 @@ void addDish()
   cout << "Please enter the name of the dish(one word): ";
   cin >> newDish.name;
   cout << "Please enter the price of the dish: ";
-  cin >> newDish.price;
+  while(!(cin >> newDish.price) || newDish.price <= 0)
+  {
+   cin.clear();
+   cin.ignore(numeric_limits<streamsize>::max(), '\n');
+   cout << "Please enter a postive value: ";
+  }
   string newCategory;
   do
   {
@@ -580,6 +604,11 @@ void addDish()
 
 void delDish()
 {
+ if (menu.empty())
+ {
+   cout << "\n\nMenu are empty.";
+   return;
+ }
  int option;
  cout << "\n\n= CURRENT MENU OPTIONS ==\n";
  for (int i = 0; i < menu.size(); i++)
@@ -640,7 +669,7 @@ void editTopping()
 {
  if (topping.empty())
  {
-   cout << "There are no toppings,lease add some toppings!\n";
+   cout << "\n\nThere are no toppings,lease add some toppings!\n";
    return;
  }
  int option;
@@ -674,7 +703,7 @@ void editTopping()
      cout << "3. exit\n";
      cout << "Enter choice: ";
      
-     while (!(cin >> choice) || option < 1 || option > 3 )
+     while (!(cin >> choice) || choice < 1 || choice > 3 )
      {
        cin.clear();
        cin.ignore(numeric_limits<streamsize>::max(), '\n');
@@ -711,13 +740,23 @@ void addTopping()
   cout << "Please enter the name of the topping(one word): ";
   cin >> toppingNew.name;
   cout << "Please enter the price of the topping: ";
-  cin >> toppingNew.price;
+  while(!(cin >> toppingNew.price) || toppingNew.price <= 0)
+  {
+   cin.clear();
+   cin.ignore(numeric_limits<streamsize>::max(), '\n');
+   cout << "Please enter a postive value: ";
+  }
 
   topping.push_back(toppingNew);
 }
 
 void delTopping()
 {
+ if (topping.empty())
+ {
+   cout << "\n\nThere are no toppings,lease add some toppings!\n";
+   return;
+ }
  int option;
  cout << "\n\n= CURRENT TOPPINGS OPTIONS ==\n";
  for (int i = 0; i < topping.size(); i++)
@@ -736,4 +775,17 @@ void delTopping()
  }
  int index = option - 1;
  topping.erase(topping.begin() + index);
+}
+
+void updateTxtFiles()
+{
+  ofstream write("dish.txt", ios::trunc);
+  for (Dish dish : menu)
+    write << dish.name << " " << dish.price << " " << dish.category << endl;
+  write.close();
+
+  write.open("topping.txt", ios::trunc);
+  for (Topping t : topping)
+    write << t.name << " " << t.price << endl;
+  write.close();
 }
