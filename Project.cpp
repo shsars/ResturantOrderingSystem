@@ -49,7 +49,13 @@ void saveOrder(const vector<Dish> &order, float total);
 
 void editTxtFiles();
 
-void editDishTxt();
+void editDishMenu();
+
+void editDish();
+
+void addDish();
+
+void delDish();
 int main()
 {
   cout << "==== WELCOME TO THE BEST RESTURANT ====" << endl;
@@ -404,22 +410,23 @@ void saveOrder(const vector<Dish> &order, float total)
 void editTxtFiles()
 {
   int choice;
-  cout << "What would you like to add, change or remove?\n";
-  cout << "1. Dishes\n";
-  cout << "2. Toppings\n";
-  cout << "3. Exit\n";
-  cout << "Enter choice: ";
-  while (!(cin >> choice) || choice < 1 || choice > 4)
-  {
-    cin.clear();
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    cout << "enter 1, 2 or 3: ";
-  }
+
   do {
+    cout << "What would you like to add, change or remove?\n";
+    cout << "1. Dishes\n";
+    cout << "2. Toppings\n";
+    cout << "3. Exit\n";
+    cout << "Enter choice: ";
+    while (!(cin >> choice) || choice < 1 || choice > 4)
+    {
+      cin.clear();
+      cin.ignore(numeric_limits<streamsize>::max(), '\n');
+      cout << "enter 1, 2 or 3: ";
+    }
     switch (choice)
     {
     case 1:
-      editDishTxt();
+      editDishMenu();
       break;
     case 2:
       break;
@@ -429,43 +436,163 @@ void editTxtFiles()
   }while(choice != 3);
 }
 
-void editDishTxt()
+void editDishMenu()
 {
   int choice;
-  cout << "== Dish Edit Menu ==\n";
-  cout << "1. Edit a dish\n";
-  cout << "2. add a dish\n";
-  cout << "3. exit\n";
-  cout << "Enter choice: ";
-  while (!(cin >> choice) || choice < 1 || choice > 4)
-  {
-    cin.clear();
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    cout << "enter a choice from 1 to 3 : ";
-  }
+
   do {
+    cout << "\n\n== Dish Edit Menu ==\n";
+    cout << "1. Edit a dish\n";
+    cout << "2. Add a dish\n";
+    cout << "3. Delete a dish\n";
+    cout << "4. exit\n";
+    cout << "Enter choice: ";
+    while (!(cin >> choice) || choice < 1 || choice > 5)
+      {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "enter a choice from 1 to 4 : ";
+      }
+      
     switch(choice)
     {
       case 1:
-        int option;
-        for (int i = 0; i < menu.size(); i++)
-          {
-            cout << fixed << showpoint << setprecision(2);
-            cout << i + 1 << ". " << "Name: " << menu[i].name;
-            cout << " | Price: " << menu[i].price << " SAR";
-            cout << " | Category: " << getCategoryName(menu[i].category) << endl;
-          }
-        cout << "Which dish would you like to modify?\n";
-        cout << "Enter dish number: ";
-        while (!(cin >> option) || option < 1 || option > menu.size())
-        {
-          cin.clear();
-          cin.ignore(numeric_limits<streamsize>::max(), '\n');
-          cout << "enter a choice from 1 to " << menu.size() <<  " : ";
-        }
+        editDish();
+        break;
+      case 2:
+        addDish();
+        break;
+      case 3:
+        delDish();
+        break;
+      case 4:
         break;
     }
-  }while(choice != 3);
+  }while(choice != 4);
+}
 
- 
+void editDish()
+{
+ int option;
+ cout << "\n= CURRENT MENU OPTIONS ==\n";
+ for (int i = 0; i < menu.size(); i++)
+   {
+     cout << fixed << showpoint << setprecision(2);
+     cout << i + 1 << ". " << "Name: " << menu[i].name;
+     cout << " | Price: " << menu[i].price << " SAR";
+     cout << " | Category: " << getCategoryName(menu[i].category) << endl;
+   }
+ cout << "Which dish would you like to modify?\n";
+ cout << "Enter dish number: ";
+ while (!(cin >> option) || option < 1 || option > menu.size())
+ {
+   cin.clear();
+   cin.ignore(numeric_limits<streamsize>::max(), '\n');
+   cout << "enter a choice from 1 to " << menu.size() <<  " : ";
+ }
+ int index = option - 1;
+ int choice;
+ do {
+  cout << "\n\n=== Dish modification ===\n";
+  cout << "|Editing " << menu[index].name << "|" << '\n';
+  cout << "1. Edit name\n";
+  cout << "2. Edit price\n";
+  cout << "3. Edit category\n";
+  cout << "4. exit\n";
+  cout << "Enter choice: ";
+  
+  while (!(cin >> choice) || option < 1 || option > 4 )
+  {
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cout << "enter a choice from 1 to " << menu.size() <<  " : ";
+  }
+
+  switch(choice)
+  {
+    case 1:
+      {
+      string newName;
+      cout << "Please enter a new name for the dish(one word): ";
+      cin >> newName;
+      menu[index].name = newName;
+      }
+      break;
+    case 2:
+      {
+      double newPrice;
+      cout << "Please enter a new price for the dish: ";
+      cin >> newPrice;
+      menu[index].price = newPrice;
+      }
+      break;
+    case 3:
+      {
+        string newCategory;
+        do{
+          cout << "Enter a new category for the dish(main or side)";
+          cin >> newCategory;
+          for (char& c : newCategory)
+            {
+              c = tolower(c);
+            }
+        }while(newCategory != "main" && newCategory != "side");
+        if (newCategory == "main")
+          menu[index].category = Main;
+        else 
+          menu[index].category = Side;
+      }
+      break;
+    case 4:
+      break;
+  }
+ }while(choice != 4);
+}
+
+void addDish()
+{
+  Dish newDish;
+  cout << "Please enter the name of the dish(one word): ";
+  cin >> newDish.name;
+  cout << "Please enter the price of the dish: ";
+  cin >> newDish.price;
+  string newCategory;
+  do{
+    cout << "Please enter the category of the dish(main or side): ";
+    cin >> newCategory;
+    for (char& c : newCategory)
+      {
+        c = tolower(c);
+      }
+  }while(newCategory != "main" && newCategory != "side");
+
+  if (newCategory == "main")
+    newDish.category = Main;
+  else 
+    newDish.category = Side;
+
+  menu.push_back(newDish);
+}
+
+void delDish()
+{
+ int option;
+ cout << "\n\n= CURRENT MENU OPTIONS ==\n";
+ for (int i = 0; i < menu.size(); i++)
+   {
+     cout << fixed << showpoint << setprecision(2);
+     cout << i + 1 << ". " << "Name: " << menu[i].name;
+     cout << " | Price: " << menu[i].price << " SAR";
+     cout << " | Category: " << getCategoryName(menu[i].category) << endl;
+   }
+ cout << "Which dish would you like to delete\n";
+ cout << "Enter dish number: ";
+ while (!(cin >> option) || option < 1 || option > menu.size())
+ {
+   cin.clear();
+   cin.ignore(numeric_limits<streamsize>::max(), '\n');
+   cout << "enter a choice from 1 to " << menu.size() <<  " : ";
+ }
+ int index = option - 1;
+ menu.erase(menu.begin() + index);
 }
