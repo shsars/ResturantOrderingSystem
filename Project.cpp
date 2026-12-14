@@ -6,7 +6,7 @@
 #include <limits> // to ignore a cin for numeric limits basically means to infinite and beyond
 #include <ctime>  // to get the exact time of the order
 #include <string> // to use string class
-
+#include <sstream>
 using namespace std;
 
 enum DishCategories
@@ -74,13 +74,7 @@ int main()
     cout << (menu.empty() ? "Menu is empty" : "Menu is fine" ) << endl;
     cout << (topping.empty() ? "Toppings is empty" : "Toppings is fine" ) << endl;
     cout << "=====WARNING=====\n";
-    for (int i = 0; i < menu.size(); i++)
-    {
-      cout << fixed << showpoint << setprecision(2);
-      cout << i + 1 << ". " << "Name: " << menu[i].name;
-      cout << " | Price: " << menu[i].price << " SAR";
-      cout << " | Category: " << getCategoryName(menu[i].category) << endl;
-    }
+    updateTxtFiles();
     editTxtFiles();
   }
   updateTxtFiles();
@@ -106,10 +100,6 @@ string getCategoryName(DishCategories category)
 
 void startUp()
 {
-  string name;
-  float price = 0.0;
-  int category;
-  Dish newDish;
   Topping newTopping;
 
   ifstream read("dish.txt");
@@ -118,11 +108,22 @@ void startUp()
     cout << "==========ERROR OPENING DISH FILE==========";
     exit(-1);
   }
-  while (read >> name >> price >> category)
+  string line;
+  while (getline(read, line))
   {
+    stringstream ss(line);
+    string name;
+    string priceTxt;
+    string categoryTxt;
 
+    getline(ss, name, ',');
+    getline(ss, priceTxt, ',');
+    getline(ss, categoryTxt, ',');
+
+    Dish newDish;
     newDish.name = name;
-    newDish.price = price;
+    newDish.price = stof(priceTxt);
+    int category = stoi(categoryTxt);
 
     if (category == Main)
       newDish.category = Main;
@@ -145,17 +146,45 @@ void startUp()
     cout << "========== ERROR OPENING TOPPINGS FILE ==========";
     exit(-1);
   }
-  while (read >> name >> price)
+  while (getline(read, line))
   {
+    stringstream ss(line);
+    string name;
+    string priceTxt;
+
+    getline(ss, name, ',');
+    getline(ss, priceTxt, ',');
 
     newTopping.name = name;
-    newTopping.price = price;
+    newTopping.price = stof(priceTxt);
 
     topping.push_back(newTopping);
   }
 
   read.close();
 
+}
+
+void printMenu()
+{
+  cout << "========== Meal Menu ==========\n";
+  for (int i = 0; i < menu.size(); i++)
+    {
+      cout << fixed << showpoint << setprecision(2);
+      cout << i + 1 << ". " << "Name: " << menu[i].name;
+      cout << " | Price: " << menu[i].price << " SAR";
+      cout << " | Category: " << getCategoryName(menu[i].category) << endl;
+    }
+}
+void printTopping()
+{
+  cout << "\n====== Toppings ======\n";
+  for (int i = 0; i < topping.size(); i++)
+  {
+    cout << fixed << showpoint << setprecision(2);
+    cout << i + 1 << ". Name: " << topping[i].name;
+    cout << " | Price: " << topping[i].price << endl;
+  }
 }
 
 void foodSelection()
@@ -165,14 +194,7 @@ void foodSelection()
   do
   {
 
-    cout << "========== Meal Menu ==========\n";
-    for (int i = 0; i < menu.size(); i++)
-    {
-      cout << fixed << showpoint << setprecision(2);
-      cout << i + 1 << ". " << "Name: " << menu[i].name;
-      cout << " | Price: " << menu[i].price << " SAR";
-      cout << " | Category: " << getCategoryName(menu[i].category) << endl;
-    }
+    printMenu();
     cout << "Enter a dish number, or 0 to finish: ";
     while (!(cin >> choice) || choice > menu.size() || choice < 0)
     {
@@ -271,7 +293,13 @@ void toppingChoices(Dish &dish)
 
   cout << "\n====== Toppings ======\n";
   for (int i = 0; i < topping.size(); i++)
+  {cout << "\n====== Toppings ======\n";
+  for (int i = 0; i < topping.size(); i++)
   {
+    cout << fixed << showpoint << setprecision(2);
+    cout << i + 1 << ". Name: " << topping[i].name;
+    cout << " | Price: " << topping[i].price << endl;
+  }
     cout << fixed << showpoint << setprecision(2);
     cout << i + 1 << ". Name: " << topping[i].name;
     cout << " | Price: " << topping[i].price << endl;
@@ -495,14 +523,7 @@ void editDish()
    return;
  }
  int option;
- cout << "\n= CURRENT MENU OPTIONS ==\n";
- for (int i = 0; i < menu.size(); i++)
-   {
-     cout << fixed << showpoint << setprecision(2);
-     cout << i + 1 << ". " << "Name: " << menu[i].name;
-     cout << " | Price: " << menu[i].price << " SAR";
-     cout << " | Category: " << getCategoryName(menu[i].category) << endl;
-   }
+ printMenu();
  cout << "Which dish would you like to modify?\n";
  cout << "Enter dish number or 0 to leave: ";
  while (!(cin >> option) || option < 0 || option > menu.size())
@@ -537,8 +558,9 @@ void editDish()
       case 1:
         {
         string newName;
-        cout << "Please enter a new name for the dish(one word): ";
-        cin >> newName;
+        cout << "Please enter a new name for the dish: ";
+        cin.ignore();
+        getline(cin, newName);
         menu[index].name = newName;
         }
         break;
@@ -577,8 +599,9 @@ void editDish()
 void addDish()
 {
   Dish newDish;
-  cout << "Please enter the name of the dish(one word): ";
-  cin >> newDish.name;
+  cout << "Please enter the name of the dish: ";
+  cin.ignore();
+  getline(cin, newDish.name);
   cout << "Please enter the price of the dish: ";
   while(!(cin >> newDish.price) || newDish.price <= 0)
   {
@@ -614,13 +637,7 @@ void delDish()
  }
  int option;
  cout << "\n\n= CURRENT MENU OPTIONS ==\n";
- for (int i = 0; i < menu.size(); i++)
-   {
-     cout << fixed << showpoint << setprecision(2);
-     cout << i + 1 << ". " << "Name: " << menu[i].name;
-     cout << " | Price: " << menu[i].price << " SAR";
-     cout << " | Category: " << getCategoryName(menu[i].category) << endl;
-   }
+ printMenu();
  cout << "Which dish would you like to delete\n";
  cout << "Enter dish number: ";
  while (!(cin >> option) || option < 1 || option > menu.size())
@@ -676,14 +693,7 @@ void editTopping()
    return;
  }
  int option;
- cout << "\n= CURRENT MENU OPTIONS ==\n";
- for (int i = 0; i < topping.size(); i++)
-   {
-     cout << fixed << showpoint << setprecision(2);
-     cout << i + 1 << ". " << "Name: " << topping[i].name;
-     cout << " | Price: " << topping[i].price << " SAR" << endl;
-   }
-
+ printTopping();
  cout << "Which topping would you like to modify?\n";
  cout << "Enter topping number or 0 to leave: ";
  while (!(cin >> option) || option < 0 || option > topping.size())
@@ -717,8 +727,9 @@ void editTopping()
        case 1:
          {
          string newName;
-         cout << "Please enter a new name for the dish(one word): ";
-         cin >> newName;
+         cout << "Please enter a new name for the dish: ";
+         cin.ignore();
+         getline(cin, newName);
          topping[index].name = newName;
          }
          break;
@@ -740,8 +751,9 @@ void editTopping()
 void addTopping()
 {
   Topping toppingNew;
-  cout << "Please enter the name of the topping(one word): ";
-  cin >> toppingNew.name;
+  cout << "Please enter the name of the topping: ";
+  cin.ignore();
+  getline(cin, toppingNew.name);
   cout << "Please enter the price of the topping: ";
   while(!(cin >> toppingNew.price) || toppingNew.price <= 0)
   {
@@ -762,12 +774,7 @@ void delTopping()
  }
  int option;
  cout << "\n\n= CURRENT TOPPINGS OPTIONS ==\n";
- for (int i = 0; i < topping.size(); i++)
-   {
-     cout << fixed << showpoint << setprecision(2);
-     cout << i + 1 << ". " << "Name: " << topping[i].name;
-     cout << " | Price: " << topping[i].price << " SAR" << endl;
-   }
+ printTopping();
  cout << "Which topping would you like to delete\n";
  cout << "Enter topping number: ";
  while (!(cin >> option) || option < 1 || option > topping.size())
@@ -784,11 +791,11 @@ void updateTxtFiles()
 {
   ofstream write("dish.txt", ios::trunc);
   for (Dish dish : menu)
-    write << dish.name << " " << dish.price << " " << dish.category << endl;
+    write << dish.name << "," << dish.price << "," << dish.category << endl;
   write.close();
 
   write.open("topping.txt", ios::trunc);
   for (Topping t : topping)
-    write << t.name << " " << t.price << endl;
+    write << t.name << "," << t.price << endl;
   write.close();
 }
