@@ -50,12 +50,15 @@ void saveOrder(const vector<Dish> &order, float total);
 void editTxtFiles();
 
 void editDishMenu();
-
 void editDish();
-
 void addDish();
-
 void delDish();
+
+void editToppingMenu();
+void editTopping();
+void addTopping();
+void delTopping();
+
 int main()
 {
   cout << "==== WELCOME TO THE BEST RESTURANT ====" << endl;
@@ -136,11 +139,6 @@ void startUp()
 
   read.close();
 
-  if (topping.empty())
-  {
-    cout << "TOPPINGS FILE IS EMPTY";
-    exit(-1);
-  }
 }
 
 void foodSelection()
@@ -429,6 +427,7 @@ void editTxtFiles()
       editDishMenu();
       break;
     case 2:
+      editToppingMenu();
       break;
     case 3:
       break;
@@ -483,70 +482,74 @@ void editDish()
      cout << " | Category: " << getCategoryName(menu[i].category) << endl;
    }
  cout << "Which dish would you like to modify?\n";
- cout << "Enter dish number: ";
- while (!(cin >> option) || option < 1 || option > menu.size())
+ cout << "Enter dish number or 0 to leave: ";
+ while (!(cin >> option) || option < 0 || option > menu.size())
  {
    cin.clear();
    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-   cout << "enter a choice from 1 to " << menu.size() <<  " : ";
+   cout << "enter a choice from 0 to " << menu.size() <<  " : ";
  }
- int index = option - 1;
- int choice;
- do {
-  cout << "\n\n=== Dish modification ===\n";
-  cout << "|Editing " << menu[index].name << "|" << '\n';
-  cout << "1. Edit name\n";
-  cout << "2. Edit price\n";
-  cout << "3. Edit category\n";
-  cout << "4. exit\n";
-  cout << "Enter choice: ";
-  
-  while (!(cin >> choice) || option < 1 || option > 4 )
+ if (option != 0)
+ {
+  int index = option - 1;
+  int choice;
+  do
   {
-    cin.clear();
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    cout << "enter a choice from 1 to " << menu.size() <<  " : ";
-  }
+    cout << "\n\n=== Dish modification ===\n";
+    cout << "|Editing " << menu[index].name << "|" << '\n';
+    cout << "1. Edit name\n";
+    cout << "2. Edit price\n";
+    cout << "3. Edit category\n";
+    cout << "4. exit\n";
+    cout << "Enter choice: ";
+    
+    while (!(cin >> choice) || option < 1 || option > 4 )
+    {
+      cin.clear();
+      cin.ignore(numeric_limits<streamsize>::max(), '\n');
+      cout << "enter a choice from 1 to " << menu.size() <<  " : ";
+    }
 
-  switch(choice)
-  {
-    case 1:
-      {
-      string newName;
-      cout << "Please enter a new name for the dish(one word): ";
-      cin >> newName;
-      menu[index].name = newName;
-      }
-      break;
-    case 2:
-      {
-      double newPrice;
-      cout << "Please enter a new price for the dish: ";
-      cin >> newPrice;
-      menu[index].price = newPrice;
-      }
-      break;
-    case 3:
-      {
-        string newCategory;
-        do{
-          cout << "Enter a new category for the dish(main or side)";
-          cin >> newCategory;
-          for (char& c : newCategory)
-            {
-              c = tolower(c);
-            }
-        }while(newCategory != "main" && newCategory != "side");
-        if (newCategory == "main")
-          menu[index].category = Main;
-        else 
-          menu[index].category = Side;
-      }
-      break;
-    case 4:
-      break;
-  }
- }while(choice != 4);
+    switch(choice)
+    {
+      case 1:
+        {
+        string newName;
+        cout << "Please enter a new name for the dish(one word): ";
+        cin >> newName;
+        menu[index].name = newName;
+        }
+        break;
+      case 2:
+        {
+        double newPrice;
+        cout << "Please enter a new price for the dish: ";
+        cin >> newPrice;
+        menu[index].price = newPrice;
+        }
+        break;
+      case 3:
+        {
+          string newCategory;
+          do{
+            cout << "Enter a new category for the dish(main or side)";
+            cin >> newCategory;
+            for (char& c : newCategory)
+              {
+                c = tolower(c);
+              }
+          }while(newCategory != "main" && newCategory != "side");
+          if (newCategory == "main")
+            menu[index].category = Main;
+          else 
+            menu[index].category = Side;
+        }
+        break;
+      case 4:
+        break;
+    }
+  }while(choice != 4);
+ }
 }
 
 void addDish()
@@ -557,7 +560,8 @@ void addDish()
   cout << "Please enter the price of the dish: ";
   cin >> newDish.price;
   string newCategory;
-  do{
+  do
+  {
     cout << "Please enter the category of the dish(main or side): ";
     cin >> newCategory;
     for (char& c : newCategory)
@@ -595,4 +599,141 @@ void delDish()
  }
  int index = option - 1;
  menu.erase(menu.begin() + index);
+}
+
+void editToppingMenu()
+{
+  int choice;
+
+  do {
+    cout << "\n\n== Topping Edit Menu ==\n";
+    cout << "1. Edit a topping\n";
+    cout << "2. Add a topping\n";
+    cout << "3. Delete a topping\n";
+    cout << "4. exit\n";
+    cout << "Enter choice: ";
+    while (!(cin >> choice) || choice < 1 || choice > 5)
+      {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "enter a choice from 1 to 4 : ";
+      }
+      
+    switch(choice)
+    {
+      case 1:
+        editTopping();
+        break;
+      case 2:
+        addTopping();
+        break;
+      case 3:
+        delTopping();
+        break;
+      case 4:
+        break;
+    }
+  }while(choice != 4);
+}
+
+void editTopping()
+{
+ if (topping.empty())
+ {
+   cout << "There are no toppings,lease add some toppings!\n";
+   return;
+ }
+ int option;
+ cout << "\n= CURRENT MENU OPTIONS ==\n";
+ for (int i = 0; i < topping.size(); i++)
+   {
+     cout << fixed << showpoint << setprecision(2);
+     cout << i + 1 << ". " << "Name: " << topping[i].name;
+     cout << " | Price: " << topping[i].price << " SAR" << endl;
+   }
+
+ cout << "Which topping would you like to modify?\n";
+ cout << "Enter topping number or 0 to leave: ";
+ while (!(cin >> option) || option < 0 || option > topping.size())
+ {
+   cin.clear();
+   cin.ignore(numeric_limits<streamsize>::max(), '\n');
+   cout << "enter a choice from 0 to " << topping.size() <<  " : ";
+ }
+
+ if (option != 0)
+ {
+   int choice;
+   int index = option - 1;
+   do
+   {
+     cout << "\n\n=== topping modification ===\n";
+     cout << "|Editing " << topping[index].name << "|" << '\n';
+     cout << "1. Edit name\n";
+     cout << "2. Edit price\n";
+     cout << "3. exit\n";
+     cout << "Enter choice: ";
+     
+     while (!(cin >> choice) || option < 1 || option > 3 )
+     {
+       cin.clear();
+       cin.ignore(numeric_limits<streamsize>::max(), '\n');
+       cout << "enter a choice from 1 to " << menu.size() <<  " : ";
+     }
+     switch(choice)
+     {
+       case 1:
+         {
+         string newName;
+         cout << "Please enter a new name for the dish(one word): ";
+         cin >> newName;
+         topping[index].name = newName;
+         }
+         break;
+       case 2:
+         {
+         double newPrice;
+         cout << "Please enter a new price for the dish: ";
+         cin >> newPrice;
+         topping[index].price = newPrice;
+         }
+         break;
+       case 3:
+         break;
+     }
+   }while(choice != 3);
+ }
+}
+
+void addTopping()
+{
+  Topping toppingNew;
+  cout << "Please enter the name of the topping(one word): ";
+  cin >> toppingNew.name;
+  cout << "Please enter the price of the topping: ";
+  cin >> toppingNew.price;
+
+  topping.push_back(toppingNew);
+}
+
+void delTopping()
+{
+ int option;
+ cout << "\n\n= CURRENT TOPPINGS OPTIONS ==\n";
+ for (int i = 0; i < topping.size(); i++)
+   {
+     cout << fixed << showpoint << setprecision(2);
+     cout << i + 1 << ". " << "Name: " << topping[i].name;
+     cout << " | Price: " << topping[i].price << " SAR" << endl;
+   }
+ cout << "Which topping would you like to delete\n";
+ cout << "Enter topping number: ";
+ while (!(cin >> option) || option < 1 || option > topping.size())
+ {
+   cin.clear();
+   cin.ignore(numeric_limits<streamsize>::max(), '\n');
+   cout << "enter a choice from 1 to " << topping.size() <<  " : ";
+ }
+ int index = option - 1;
+ topping.erase(topping.begin() + index);
 }
