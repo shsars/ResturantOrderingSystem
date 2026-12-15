@@ -41,3 +41,44 @@ Time: 2026-12-15 06:59:19
   12 x woy wow + Placeholder = 204.00 SAR 
 Total: 204.00 SAR 
 -------------------------
+Order Number: 8
+Order ID: ORD-20261215-8
+Order Number: 8
+Order ID: ORD-20261215-8
+Time: 2026-12-15 17:49:45
+  1 x woy wow = 12.00 SAR 
+  1 x woy wow = 12.00 SAR 
+  1 x woy wow = 12.00 SAR 
+Total: 36.00 SAR 
+-------------------------
+Order Number: 10
+Order ID: ORD-20261215-10
+Time: 2026-12-15 18:34:14
+  1 x woy wow = 12.00 SAR 
+Total: 12.00 SAR 
+-------------------------
+Order Number: 11
+Order ID: ORD-20261215-11
+Time: 2026-12-15 18:36:20
+  1 x woy wow = 12.00 SAR 
+Total: 12.00 SAR 
+-------------------------
+Order Number: 12
+Order ID: ORD-20261215-12
+Time: 2026-12-15 18:38:25
+  1 x woy wow = 12.00 SAR 
+Total: 12.00 SAR 
+-------------------------
+Order Number: 13
+Order ID: ORD-20261215-13
+Time: 2026-12-15 18:42:26
+  1 x woy wow = 12.00 SAR 
+  1 x woy wow = 12.00 SAR 
+Total: 24.00 SAR 
+-------------------------
+Order Number: 14
+Order ID: ORD-20261215-14
+Time: 2026-12-15 18:45:29
+  1 x woy wow = 12.00 SAR 
+Total: 12.00 SAR 
+-------------------------
