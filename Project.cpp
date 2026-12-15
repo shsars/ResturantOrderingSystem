@@ -38,6 +38,10 @@ string getCategoryName(DishCategories category);
 
 void startUp();
 
+void mainMenu();
+
+void login();
+
 void printMenu();
 void printTopping();
 
@@ -67,7 +71,8 @@ int main()
 {
   cout << "==== WELCOME TO THE BEST RESTURANT ====" << endl;
   startUp();
-  editTxtFiles();
+  mainMenu();
+  /*editTxtFiles();
   while (menu.empty() || topping.empty())
   {
     cout << "\n=====WARNING=====\n";
@@ -79,7 +84,7 @@ int main()
   }
   updateTxtFiles();
   foodSelection();
-  modifyOrder();
+  modifyOrder();*/
 
 
   return 0;
@@ -168,6 +173,60 @@ void startUp()
 
   read.close();
 
+}
+
+void mainMenu()
+{
+	int choice;
+	do
+	{
+	cout<<"This is a main menu\n";
+	cout<<"1.Customer\n";
+	cout<<"2.Admin\n";
+	cout<<"3.Exit program\n";
+	cout<<"Select an option : ";
+	cin>>choice;
+	cin.clear();
+	cin.ignore();
+	switch(choice)
+	{
+		case 1:
+			foodSelection();
+			modifyOrder();
+			break;
+		case 2:
+			login();
+			editTxtFiles();
+			updateTxtFiles();
+			break;
+		case 3:
+			cout<<"Goodbye";
+			break;	
+	}
+}while(choice!=3);
+
+	
+	
+	
+}
+
+void login()
+{
+	string user;
+	string pin;
+	
+	cout<<"Enter username : ";
+	cin>>user;
+	cout<<"Enter the password : ";
+	cin>>pin;
+	if( user != "Admin" || pin != "Password" )
+	{
+		cout<<"Incorrect username or password! \n";
+		
+		return ;
+	}
+	cin.clear();
+	cin.ignore();
 }
 
 void printMenu()
@@ -316,9 +375,8 @@ void modifyOrder()
         }
         else
           cout << "\nyou haven't ordered anything." << endl;
-      }
-      else
-        cout << "\nyou haven't ordered anything." << endl;
+      
+     
 
       int choice;
       int option;
@@ -393,8 +451,9 @@ void modifyOrder()
         case 4:
           cout << "Goodbye!";
           break;
+    	}
       }
-    } while (modify != '2' && !order.empty());
+    } while (modify != '2');
   }
 }
 
