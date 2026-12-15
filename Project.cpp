@@ -177,20 +177,18 @@ void startUp()
 
 void mainMenu()
 {
-	int a;
-	
-
+	int choice;
 	do
 	{
-		cout<<"This is a main menu\n";
-		cout<<"1.Customer\n";
-		cout<<"2.Admin\n";
-		cout<<"3.Exit program\n";
-		cout<<"Select an option : ";
-		cin>>a;
-		cin.clear();
-		cin.ignore();
-	switch(a)
+	cout<<"This is a main menu\n";
+	cout<<"1.Customer\n";
+	cout<<"2.Admin\n";
+	cout<<"3.Exit program\n";
+	cout<<"Select an option : ";
+	cin>>choice;
+	cin.clear();
+	cin.ignore();
+	switch(choice)
 	{
 		case 1:
 			foodSelection();
@@ -205,7 +203,7 @@ void mainMenu()
 			cout<<"Goodbye";
 			break;	
 	}
-}while( a!=3);
+}while(choice!=3);
 
 	
 	
@@ -229,8 +227,6 @@ void login()
 	}
 	cin.clear();
 	cin.ignore();
-		
-	
 }
 
 void printMenu()
