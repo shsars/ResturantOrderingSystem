@@ -61,6 +61,8 @@ void editTopping();
 void addTopping();
 void delTopping();
 
+void fooddescription();
+
 void updateTxtFiles();
 
 int main()
@@ -78,8 +80,9 @@ int main()
     editTxtFiles();
   }
   updateTxtFiles();
+  fooddescription();
   foodSelection();
-
+cout << "== Thank tou for trying out the restaurant ==\n";
   return 0;
 }
 
@@ -800,4 +803,10 @@ void updateTxtFiles()
     write << t.name << "," << t.price << endl;
   write.close();
 }
+void fooddescription()
+{
+	cout << "====== !The dishes include --meat or chicken-- with their sauces! ======\n";
+	cout << "==== This restaurant serves the customer exactly what they order ====\n";
+	cout << "= I hope you have a wonderful experience. =\n";
+};
 

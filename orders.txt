@@ -36,3 +36,15 @@ Time: 2026-12-14 22:04:08
   1 x woy wow = 12.00 SAR 
 Total: 12.00 SAR 
 -------------------------
+Order Number: 7
+Order ID: ORD-20261215-7
+Time: 2026-12-15 19:26:06
+  1 x woy wow = 12.00 SAR 
+Total: 12.00 SAR 
+-------------------------
+Order Number: 8
+Order ID: ORD-20261215-8
+Time: 2026-12-15 19:35:20
+  2 x woy wow = 24.00 SAR 
+Total: 24.00 SAR 
+-------------------------
