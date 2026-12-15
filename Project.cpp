@@ -180,34 +180,28 @@ void mainMenu()
 	int choice;
 	do
 	{
-	cout<<"This is a main menu\n";
-	cout<<"1.Customer\n";
-	cout<<"2.Admin\n";
-	cout<<"3.Exit program\n";
-	cout<<"Select an option : ";
-	cin>>choice;
-	cin.clear();
-	cin.ignore();
-	switch(choice)
-	{
-		case 1:
-			foodSelection();
-			modifyOrder();
-			break;
-		case 2:
-			login();
-			editTxtFiles();
-			updateTxtFiles();
-			break;
-		case 3:
-			cout<<"Goodbye";
-			break;	
-	}
-}while(choice!=3);
-
-	
-	
-	
+    cout<<"This is a main menu\n";
+    cout<<"1.Customer\n";
+    cout<<"2.Admin\n";
+    cout<<"3.Exit program\n";
+    cout<<"Select an option : ";
+    cin>>choice;
+    cin.clear();
+    cin.ignore();
+    switch(choice)
+    {
+      case 1:
+        foodSelection();
+        modifyOrder();
+        break;
+      case 2:
+        login();	
+        break;
+      case 3:
+        cout<<"Goodbye";
+        break;	
+    }
+  }while(choice!=3);
 }
 
 void login()
@@ -225,8 +219,8 @@ void login()
 		
 		return ;
 	}
-	cin.clear();
-	cin.ignore();
+	editTxtFiles();
+	updateTxtFiles();
 }
 
 void printMenu()
@@ -345,39 +339,6 @@ void modifyOrder()
       cin >> modify;
       if (modify == '1')
       {
-
-
-        cout << endl;
-
-        cout << "=== This is your order ===" << endl;
-
-
-        if (!order.empty())
-        {
-          for (int i = 0; i < order.size(); i++)
-          {
-            cout << fixed << showpoint << setprecision(2);
-            cout << i + 1 << ". " << "Name: " << order[i].name;
-            if (order[i].category == Main)
-              cout << " | Topping: " << (order[i].topping.name != "" ? order[i].topping.name : "No topping");
-            cout << " | Dish price: " << order[i].price << " SAR";
-            if (order[i].category == Main)
-              cout << " | Additon price: " << order[i].topping.price << " SAR";
-            cout << " | Total dish price: " << order[i].price + order[i].topping.price << " SAR";
-            cout << " | Quantity: " << order[i].quantity << endl;
-
-            orderPrice += (order[i].price + order[i].topping.price) * order[i].quantity;
-          }
-
-          
-          cout << "Total order price: " << orderPrice << " SAR" << endl;
-          saveOrder(orderPrice);
-        }
-        else
-          cout << "\nyou haven't ordered anything." << endl;
-      
-     
-
       int choice;
       int option;
 
@@ -452,8 +413,33 @@ void modifyOrder()
           cout << "Goodbye!";
           break;
     	}
-      }
+     }
     } while (modify != '2');
+    cout << "=== This is your order ===" << endl;
+
+    if (!order.empty())
+    {
+      for (int i = 0; i < order.size(); i++)
+      {
+        cout << fixed << showpoint << setprecision(2);
+        cout << i + 1 << ". " << "Name: " << order[i].name;
+        if (order[i].category == Main)
+          cout << " | Topping: " << (order[i].topping.name != "" ? order[i].topping.name : "No topping");
+        cout << " | Dish price: " << order[i].price << " SAR";
+        if (order[i].category == Main)
+          cout << " | Additon price: " << order[i].topping.price << " SAR";
+        cout << " | Total dish price: " << order[i].price + order[i].topping.price << " SAR";
+        cout << " | Quantity: " << order[i].quantity << endl;
+
+        orderPrice += (order[i].price + order[i].topping.price) * order[i].quantity;
+      }
+
+      
+      cout << "Total order price: " << orderPrice << " SAR" << endl;
+      saveOrder(orderPrice);
+    }
+    else
+      cout << "\nyou haven't ordered anything." << endl;
   }
 }
 
