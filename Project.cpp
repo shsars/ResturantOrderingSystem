@@ -79,6 +79,8 @@ int main()
   }
   updateTxtFiles();
   foodSelection();
+  modifyOrder();
+
 
   return 0;
 }
@@ -111,6 +113,7 @@ void startUp()
   string line;
   while (getline(read, line))
   {
+    if (line.empty()) continue;
     stringstream ss(line);
     string name;
     string priceTxt;
@@ -148,6 +151,8 @@ void startUp()
   }
   while (getline(read, line))
   {
+    if (line.empty()) continue;
+
     stringstream ss(line);
     string name;
     string priceTxt;
@@ -190,7 +195,6 @@ void printTopping()
 void foodSelection()
 {
   int choice;
-  float orderPrice = 0;
   do
   {
 
@@ -218,7 +222,7 @@ void foodSelection()
         {
           cin.clear();
           cin.ignore(numeric_limits<streamsize>::max(), '\n');
-          cout << "Pleaser enter y or n: ";
+          cout << "Please enter y or n: ";
         }
       }
       if (tolower(confirm) == 'y')
@@ -243,68 +247,14 @@ void foodSelection()
 
   } while (choice != 0);
 
-  if (!order.empty())
-  {
-    char modify;
-    do
-    {
-      cout << "\n== ORDER OPTIONS==\n";
-      cout << "1. Modify your Order\n";
-      cout << "2. Complete your Order\n";
-      cout << "Enter your choice: ";
-      cin >> modify;
-      if (modify == '1')
-      {
-        modifyOrder();
-      }
-      else if (modify != '2')
-        cout << "Invalid choice. enter 1 or 2.\n";
-
-    } while (modify != '2' && !order.empty());
-
-    cout << endl;
-    cout << "=== This is your order ===" << endl;
-
-    for (int i = 0; i < order.size(); i++)
-    {
-      cout << fixed << showpoint << setprecision(2);
-      cout << i + 1 << ". " << "Name: " << order[i].name;
-      if (order[i].category == Main)
-        cout << " | Additon: " << (order[i].topping.name != "" ? order[i].topping.name : "No topping");
-      cout << " | Dish price: " << order[i].price << " SAR";
-      if (order[i].category == Main)
-        cout << " | Additon price: " << order[i].topping.price << " SAR";
-      cout << " | Total dish price: " << order[i].price + order[i].topping.price << " SAR";
-      cout << " | Quantity: " << order[i].quantity << endl;
-
-      orderPrice += (order[i].price + order[i].topping.price) * order[i].quantity;
-    }
-
-    cout << "Total order price: " << orderPrice << " SAR" << endl;
-    saveOrder(orderPrice);
-  }
-  else
-    cout << "\nyou haven't ordered anything." << endl;
+ 
 }
 
 void toppingChoices(Dish &dish)
 {
   int choice;
 
-  cout << "\n====== Toppings ======\n";
-  for (int i = 0; i < topping.size(); i++)
-  {cout << "\n====== Toppings ======\n";
-  for (int i = 0; i < topping.size(); i++)
-  {
-    cout << fixed << showpoint << setprecision(2);
-    cout << i + 1 << ". Name: " << topping[i].name;
-    cout << " | Price: " << topping[i].price << endl;
-  }
-    cout << fixed << showpoint << setprecision(2);
-    cout << i + 1 << ". Name: " << topping[i].name;
-    cout << " | Price: " << topping[i].price << endl;
-  }
-
+  printTopping();
   cout << "Enter choice or 0 to leave: ";
 
   while (!(cin >> choice) || choice > topping.size() || choice < 0)
@@ -315,7 +265,7 @@ void toppingChoices(Dish &dish)
   }
   int index = choice - 1;
 
-  if (index > 0 && index < topping.size())
+  if (index >= 0 && index < topping.size())
   {
     dish.topping.name = topping[index].name;
     dish.topping.price = topping[index].price;
@@ -323,80 +273,128 @@ void toppingChoices(Dish &dish)
 }
 void modifyOrder()
 {
-
-  int choice;
-  int option;
-
-  cout << "\n== YOUR CURRENT ORDER ==\n";
-  for (int i = 0; i < order.size(); i++)
-  {
-    cout << i + 1 << ". " << order[i].name;
-    if (order[i].category == Main)
-      cout << " | Additon: " << order[i].topping.name;
-    cout << " | Quantity: " << order[i].quantity << endl;
-  }
-
-  cout << "Enter meal number to modify: ";
-  while (!(cin >> choice) || choice < 1 || choice > order.size())
-  {
-    cin.clear();
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    cout << "Invalid choice. Please enter a choic between 1 to " << order.size() << " : " << endl;
-  }
-
-  cout << "\n==== MODIFY ORDER OPTIONS ====\n";
-  cout << "1. Change Quantity" << endl;
-  cout << "2. Change Topping" << endl;
-  cout << "3. Remove Meal" << endl;
-  cout << "4. Back" << endl;
-  cout << "Enter your choice: ";
-
-  while (!(cin >> option) || option < 1 || option > 4)
-  {
-    cin.clear();
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    cout << "enter 1, 2 or 3: ";
-  }
-  int index = choice - 1;
-
-  switch (option)
-  {
-  case 1:
-    cout << "enter new quantity: ";
-    while (!(cin >> order[index].quantity) || order[index].quantity <= 0)
+ float orderPrice = 0;
+ char modify;
+ if (!order.empty())
+ {
+    do
     {
-      cin.clear();
-      cin.ignore(numeric_limits<streamsize>::max(), '\n');
-      cout << "enter a quantity greater than 0: ";
-    }
-    cout << " Quantity updated successfully.\n";
-    break;
+      cout << "\n== ORDER OPTIONS==\n";
+      cout << "1. Modify your Order\n";
+      cout << "2. Complete your Order\n";
+      cout << "Enter your choice: ";
+      cin >> modify;
+      if (modify == '1')
+      {
 
-  case 2:
-    if (order[index].category == Main)
-    {
-      toppingChoices(order[index]);
-      cout << "Topping updated successfully.\n";
-    }
-    else
-    {
-      cout << "Topping are not available for this meal.\n";
-    }
-    break;
 
-  case 3:
-    order.erase(order.begin() + index);
-    cout << "Meal removed successfully.\n";
-    if (order.empty())
-    {
-      cout << "Your order is now empty. Exiting the program.\n";
-      exit(-1);
-    }
-    break;
+        cout << endl;
 
-  case 4:
-    cout << "Goodbye!";
-    break;
+        cout << "=== This is your order ===" << endl;
+
+
+        if (!order.empty())
+        {
+          for (int i = 0; i < order.size(); i++)
+          {
+            cout << fixed << showpoint << setprecision(2);
+            cout << i + 1 << ". " << "Name: " << order[i].name;
+            if (order[i].category == Main)
+              cout << " | Topping: " << (order[i].topping.name != "" ? order[i].topping.name : "No topping");
+            cout << " | Dish price: " << order[i].price << " SAR";
+            if (order[i].category == Main)
+              cout << " | Additon price: " << order[i].topping.price << " SAR";
+            cout << " | Total dish price: " << order[i].price + order[i].topping.price << " SAR";
+            cout << " | Quantity: " << order[i].quantity << endl;
+
+            orderPrice += (order[i].price + order[i].topping.price) * order[i].quantity;
+          }
+
+          
+          cout << "Total order price: " << orderPrice << " SAR" << endl;
+          saveOrder(orderPrice);
+        }
+        else
+          cout << "\nyou haven't ordered anything." << endl;
+      }
+      else
+        cout << "\nyou haven't ordered anything." << endl;
+
+      int choice;
+      int option;
+
+      cout << "\n== YOUR CURRENT ORDER ==\n";
+      for (int i = 0; i < order.size(); i++)
+      {
+        cout << i + 1 << ". " << order[i].name;
+        if (order[i].category == Main)
+          cout << " | Topping: " << order[i].topping.name;
+        cout << " | Quantity: " << order[i].quantity << endl;
+      }
+
+      cout << "Enter meal number to modify: ";
+      while (!(cin >> choice) || choice < 1 || choice > order.size())
+      {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid choice. Please enter a choice between 1 to " << order.size() << " : " << endl;
+      }
+
+      cout << "\n==== MODIFY ORDER OPTIONS ====\n";
+      cout << "1. Change Quantity" << endl;
+      cout << "2. Change Topping" << endl;
+      cout << "3. Remove Meal" << endl;
+      cout << "4. Back" << endl;
+      cout << "Enter your choice: ";
+
+      while (!(cin >> option) || option < 1 || option > 4)
+      {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "enter a number between 1 and 4: ";
+      }
+      int index = choice - 1;
+
+      switch (option)
+      {
+        case 1:
+          cout << "enter new quantity: ";
+          while (!(cin >> order[index].quantity) || order[index].quantity <= 0)
+          {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "enter a quantity greater than 0: ";
+          }
+          cout << " Quantity updated successfully.\n";
+          break;
+
+        case 2:
+          if (order[index].category == Main)
+          {
+            toppingChoices(order[index]);
+            cout << "Topping updated successfully.\n";
+          }
+          else
+          {
+            cout << "Toppings are not available for this meal.\n";
+          }
+          break;
+
+        case 3:
+          order.erase(order.begin() + index);
+          cout << "Meal removed successfully.\n";
+          if (order.empty())
+          {
+            cout << "Your order is now empty. Exiting the program.\n";
+            return;
+          }
+          break;
+
+        case 4:
+          cout << "Goodbye!";
+          break;
+      }
+    } while (modify != '2' && !order.empty());
   }
 }
 
@@ -462,7 +460,7 @@ void editTxtFiles()
     cout << "2. Toppings\n";
     cout << "3. Exit\n";
     cout << "Enter choice: ";
-    while (!(cin >> choice) || choice < 1 || choice > 4)
+    while (!(cin >> choice) || choice < 1 || choice > 3)
     {
       cin.clear();
       cin.ignore(numeric_limits<streamsize>::max(), '\n');
@@ -493,7 +491,7 @@ void editDishMenu()
     cout << "3. Delete a dish\n";
     cout << "4. exit\n";
     cout << "Enter choice: ";
-    while (!(cin >> choice) || choice < 1 || choice > 5)
+    while (!(cin >> choice) || choice < 1 || choice > 4)
       {
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
@@ -552,7 +550,7 @@ void editDish()
     {
       cin.clear();
       cin.ignore(numeric_limits<streamsize>::max(), '\n');
-      cout << "enter a choice from 1 to " << menu.size() <<  " : ";
+      cout << "enter a choice from 1 to 4 : ";
     }
 
     switch(choice)
@@ -561,7 +559,7 @@ void editDish()
         {
         string newName;
         cout << "Please enter a new name for the dish: ";
-        cin.ignore();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
         getline(cin, newName);
         menu[index].name = newName;
         }
@@ -602,14 +600,14 @@ void addDish()
 {
   Dish newDish;
   cout << "Please enter the name of the dish: ";
-  cin.ignore();
+  cin.ignore(numeric_limits<streamsize>::max(), '\n');
   getline(cin, newDish.name);
   cout << "Please enter the price of the dish: ";
   while(!(cin >> newDish.price) || newDish.price <= 0)
   {
    cin.clear();
    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-   cout << "Please enter a postive value: ";
+   cout << "Please enter a positive value: ";
   }
   string newCategory;
   do
@@ -663,7 +661,7 @@ void editToppingMenu()
     cout << "3. Delete a topping\n";
     cout << "4. exit\n";
     cout << "Enter choice: ";
-    while (!(cin >> choice) || choice < 1 || choice > 5)
+    while (!(cin >> choice) || choice < 1 || choice > 4)
       {
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
@@ -691,7 +689,7 @@ void editTopping()
 {
  if (topping.empty())
  {
-   cout << "\n\nThere are no toppings,lease add some toppings!\n";
+   cout << "\n\nThere are no toppings, Please add some toppings!\n";
    return;
  }
  int option;
@@ -722,7 +720,7 @@ void editTopping()
      {
        cin.clear();
        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-       cout << "enter a choice from 1 to " << menu.size() <<  " : ";
+       cout << "enter a choice from 1 to 3 : ";
      }
      switch(choice)
      {
@@ -730,7 +728,7 @@ void editTopping()
          {
          string newName;
          cout << "Please enter a new name for the dish: ";
-         cin.ignore();
+         cin.ignore(numeric_limits<streamsize>::max(), '\n');
          getline(cin, newName);
          topping[index].name = newName;
          }
@@ -754,7 +752,7 @@ void addTopping()
 {
   Topping toppingNew;
   cout << "Please enter the name of the topping: ";
-  cin.ignore();
+  cin.ignore(numeric_limits<streamsize>::max(), '\n');
   getline(cin, toppingNew.name);
   cout << "Please enter the price of the topping: ";
   while(!(cin >> toppingNew.price) || toppingNew.price <= 0)

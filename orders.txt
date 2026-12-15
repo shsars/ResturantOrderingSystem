@@ -30,3 +30,14 @@ Time: 2026-12-14 19:57:21
   1 x Burger = 32.00 SAR 
 Total: 32.00 SAR 
 -------------------------
+Order Number: 6
+Order ID: ORD-20261215-6
+Time: 2026-12-15 06:34:34
+Total: 0.00 SAR 
+-------------------------
+Order Number: 7
+Order ID: ORD-20261215-7
+Time: 2026-12-15 06:59:19
+  12 x woy wow + Placeholder = 204.00 SAR 
+Total: 204.00 SAR 
+-------------------------
