@@ -1,5 +1,0 @@
-Nuts,2
-Pickles,4
-Paprika,3
-Worcestershire sauce,4
-Extra Salt,1

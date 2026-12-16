@@ -60,6 +60,8 @@ int main() {
   mainsSelection(order);
   sidesSelection(order);
   drinksSelection(order);
+  for (size_t i = 0; i < order.size(); i++)
+    cout << order[i].name << endl;
   return 0;
 }
 
@@ -154,7 +156,7 @@ void mainsSelection(vector<OrderItem> &order) {
       newItem.price = picked.price;
       newItem.choosenToppings = toppingSelection(picked);
       order.push_back(newItem);
-      cout << newItem.name << " Added to order.";
+      cout << "\n\n" << newItem.name << " Added to order.";
     }
   } while (option != 0);
 }
@@ -204,8 +206,9 @@ void sidesSelection(vector<OrderItem> &order) {
       const MenuItem &picked = categories[Sides].items[index];
       OrderItem newItem;
       newItem.name = picked.name;
-      newItem.name = picked.price;
-      cout << newItem.name << " Added to order.";
+      newItem.price = picked.price;
+      order.push_back(newItem);
+      cout << "\n\n" << newItem.name << " Added to order.";
     }
   } while (option != 0);
 }
@@ -222,7 +225,7 @@ void drinksSelection(vector<OrderItem> &order) {
     option = inputValidation(0, categories[Drinks].items.size());
     if (option != 0) {
       int index = option - 1;
-      const MenuItem &picked = categories[Sides].items[index];
+      const MenuItem &picked = categories[Drinks].items[index];
       OrderItem newItem;
       newItem.name = picked.name;
       newItem.price = picked.price;
