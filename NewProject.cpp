@@ -141,7 +141,7 @@ void mainsSelection(vector<OrderItem> &order) {
   int option;
   if (categories[Mains].items.empty()) {
     cout << "Sorry there are no available main meals currently.\n";
-    exit(1);
+    return;
   }
   do {
     cout << "\n\n====== MAIN MENU ======\n";
@@ -196,7 +196,7 @@ vector<Topping> toppingSelection(const MenuItem &picked) {
 void sidesSelection(vector<OrderItem> &order) {
   if (categories[Sides].items.empty()) {
     cout << "Sorry there are no available sies currently.\n";
-    exit(1);
+    return;
   }
   int option;
   do {
@@ -219,7 +219,7 @@ void sidesSelection(vector<OrderItem> &order) {
 void drinksSelection(vector<OrderItem> &order) {
   if (categories[Drinks].items.empty()) {
     cout << "Sorry there are no available drinks currently.\n";
-    exit(1);
+    return;
   }
   int option;
   do {
