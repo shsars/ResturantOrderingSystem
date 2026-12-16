@@ -1,2 +1,9 @@
-woy wow,12,0
-Pizza,67,0
+Turtle Soup,24,1
+Turtle Steak,34,0
+Smoked Turtle Meat,32,0
+Turtle Gravy And Rice,45,0
+Turtle Etouffee,35,0
+Frog Legs,12,1
+Fish Legs,15,1
+Pepsi,2.5,1
+Turtle Blood,5,1

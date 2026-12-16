@@ -34,12 +34,11 @@ vector<Dish> menu;       // all dishes
 vector<Dish> order;
 vector<Topping> topping; 
 
-string getCategoryName(DishCategories category);
+string getCategdryName(DishCategories category);
 
 void startUp();
 
 void mainMenu();
-
 void login();
 
 void printMenu();
@@ -52,6 +51,7 @@ void toppingChoices(Dish &dish);
 void modifyOrder();
 
 void saveOrder(float total);
+int getNextOrderNumber();
 
 void editTxtFiles();
 //all functions under it are called by it
@@ -89,8 +89,6 @@ int main()
   foodSelection();
   modifyOrder();
   cout << "== Thank you for trying our restaurant ==\n";*/
-
-
   return 0;
 }
 
@@ -98,21 +96,19 @@ string getCategoryName(DishCategories category)
 {
   switch (category)
   {
-  case Main:
-    return "Main";
+    case Main:
+      return "Main";
 
-  case Side:
-    return "Side";
+    case Side:
+      return "Side";
 
-  default:
-    return "Unknown";
+    default:
+      return "Unknown";
   }
 }
 
 void startUp()
 {
-  Topping newTopping;
-
   ifstream read("dish.txt");
   if (!read.is_open())
   {
@@ -169,6 +165,8 @@ void startUp()
     getline(ss, name, ',');
     getline(ss, priceTxt, ',');
 
+    
+    Topping newTopping;
     newTopping.name = name;
     newTopping.price = stof(priceTxt);
 
@@ -184,7 +182,7 @@ void mainMenu()
 	int choice;
 	do
 	{
-    cout<<"This is a main menu\n";
+    cout<<"\n\n====This is a main menu====\n";
     cout<<"1.Customer\n";
     cout<<"2.Admin\n";
     cout<<"3.Exit program\n";
@@ -195,11 +193,20 @@ void mainMenu()
     switch(choice)
     {
       case 1:
+      if (menu.empty() || topping.empty())
+        {
+          cout << "\n=====WARNING=====\n";
+          cout << (menu.empty() ? "Menu is empty" : "Menu is fine" ) << endl;
+          cout << (topping.empty() ? "Toppings is empty" : "Toppings is fine" ) << endl;
+          cout << "=====WARNING=====\n";
+          cout << "Please use a different machine, this machine hasn't been setup.\n";
+          break;
+        }
         foodSelection();
         modifyOrder();
         break;
       case 2:
-        login();	
+        login();
         break;
       case 3:
         cout<<"Goodbye";
@@ -210,19 +217,27 @@ void mainMenu()
 
 void login()
 {
+  int tries = 0;
 	string user;
 	string pin;
-	
+	do
+  {
 	cout<<"Enter username : ";
 	cin>>user;
 	cout<<"Enter the password : ";
 	cin>>pin;
-	if( user != "Admin" || pin != "Password" )
-	{
-		cout<<"Incorrect username or password! \n";
-		
-		return ;
-	}
+  if( user == "Admin" || pin == "Password" )
+  {
+    break;
+  }
+  cout<<"Incorrect username or password! \n";
+  tries++;
+  }while(tries < 3);
+  if (tries >= 3)
+  {
+    cout << "You failed 3 times, leaving admin menu.";
+    return;
+  }
 	editTxtFiles();
 	updateTxtFiles();
 }
@@ -254,7 +269,6 @@ void foodSelection()
   int choice;
   do
   {
-
     printMenu();
     cout << "Enter a dish number, or 0 to finish: ";
     while (!(cin >> choice) || choice > menu.size() || choice < 0)
@@ -267,7 +281,6 @@ void foodSelection()
 
     if (choice >= 1 && choice <= menu.size())
     {
-
       order.push_back(menu[index]);
       char confirm = 'n';
       if (order.back().category == Main)
@@ -303,8 +316,6 @@ void foodSelection()
     }
 
   } while (choice != 0);
-
- 
 }
 
 void toppingChoices(Dish &dish)
@@ -504,6 +515,7 @@ void editTxtFiles()
   int choice;
 
   do {
+    cout << "\n\n============ADMIN MENU============\n";
     cout << "What would you like to add, change or remove?\n";
     cout << "1. Dishes\n";
     cout << "2. Toppings\n";
@@ -568,7 +580,7 @@ void editDish()
 {
  if (menu.empty())
  {
-   cout << "\n\nMenu are empty.";
+   cout << "\n\nMenu is empty.";
    return;
  }
  int option;
@@ -681,7 +693,7 @@ void delDish()
 {
  if (menu.empty())
  {
-   cout << "\n\nMenu are empty.";
+   cout << "\n\nMenu is empty.";
    return;
  }
  int option;
@@ -848,6 +860,7 @@ void updateTxtFiles()
     write << t.name << "," << t.price << endl;
   write.close();
 }
+
 void fooddescription()
 {
 	cout << "====== !The dishes include --meat or chicken-- with their sauces! ======\n";
