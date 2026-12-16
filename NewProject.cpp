@@ -1,4 +1,5 @@
 #include <cctype> // just for tolower() func, whole library just for one func crazy
+#include <cstdlib>
 #include <ctime> // to get the exact time of the order
 #include <fstream>
 #include <iomanip>
@@ -140,6 +141,7 @@ void mainsSelection(vector<OrderItem> &order) {
   int option;
   if (categories[Mains].items.empty()) {
     cout << "Sorry there are no available main meals currently.\n";
+    exit(1);
   }
   do {
     cout << "\n\n====== MAIN MENU ======\n";
@@ -194,6 +196,7 @@ vector<Topping> toppingSelection(const MenuItem &picked) {
 void sidesSelection(vector<OrderItem> &order) {
   if (categories[Sides].items.empty()) {
     cout << "Sorry there are no available sies currently.\n";
+    exit(1);
   }
   int option;
   do {
@@ -216,6 +219,7 @@ void sidesSelection(vector<OrderItem> &order) {
 void drinksSelection(vector<OrderItem> &order) {
   if (categories[Drinks].items.empty()) {
     cout << "Sorry there are no available drinks currently.\n";
+    exit(1);
   }
   int option;
   do {
