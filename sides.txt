@@ -1,0 +1,3 @@
+Fries,12
+Turtle Nuggets,10
+Crispy Turtle Pellets,14

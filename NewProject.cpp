@@ -47,12 +47,19 @@ vector<MenuItem> loadCategory(const string &filename);
 
 void startUp();
 void printCategoryInfo(CategoryIndex i);
+void printToppings();
+int inputValidation(int min, int max);
 void mainsSelection(vector<OrderItem> &order);
+vector<Topping> toppingSelection(const MenuItem &picked);
+void sidesSelection(vector<OrderItem> &order);
+void drinksSelection(vector<OrderItem> &order);
 
 int main() {
   startUp();
   vector<OrderItem> order;
   mainsSelection(order);
+  sidesSelection(order);
+  drinksSelection(order);
   return 0;
 }
 
@@ -108,25 +115,35 @@ void printCategoryInfo(CategoryIndex i) {
   for (MenuItem it : categories[i].items) {
     cout << counter << ". Name: " << it.name << " ";
     cout << "Price: " << it.price << " " << endl;
-    cout << "Avalible additons: " << endl;
-    for (int j = 0; j < it.toppings.size(); j++) {
-      cout << "   + Name: " << it.toppings[j].name << " ";
-      cout << "Price: " << it.toppings[j].price << endl;
-    }
     counter++;
   }
 }
 
+int inputValidation(int min, int max) {
+  if (min > max) {
+    min = min + max;
+    max = min - max;
+    min = min - max;
+  }
+  int option;
+  while (!(cin >> option) || option > max || option < min) {
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cout << "Please enter a value between " << min << " and " << max << " : ";
+  }
+  return option;
+}
+
 void mainsSelection(vector<OrderItem> &order) {
   int option;
+  if (categories[Mains].items.empty()) {
+    cout << "Sorry there are no available main meals currently.\n";
+  }
   do {
+    cout << "\n\n====== MAIN MENU ======\n";
     printCategoryInfo(Mains);
     cout << "Please enter an main meal or 0 to leave: ";
-    while (!(cin >> option) || option < 0 ||
-           option > categories[Mains].items.size()) {
-      cout << "Please enter an option between 0 to "
-           << categories[Mains].items.size() << " : ";
-    }
+    option = inputValidation(0, categories[Mains].items.size());
     if (option != 0) {
       int index = option - 1;
       OrderItem newItem;
@@ -135,10 +152,82 @@ void mainsSelection(vector<OrderItem> &order) {
       const MenuItem &picked = categories[Mains].items[index];
       newItem.name = picked.name;
       newItem.price = picked.price;
+      newItem.choosenToppings = toppingSelection(picked);
       order.push_back(newItem);
+      cout << newItem.name << " Added to order.";
     }
   } while (option != 0);
-  for (size_t i = 0; i < order.size(); i++) {
-    cout << order[i].name << endl;
+}
+
+vector<Topping> toppingSelection(const MenuItem &picked) {
+  vector<Topping> choosenToppings;
+  if (picked.toppings.empty()) {
+    cout << "\n\nNo avalible addition to this meal.\n\n";
+    return choosenToppings;
   }
+
+  int toppingCounter = 1;
+  int option;
+  do {
+    int counter = 1;
+    cout << "\n\n ==== Addition Menu ====\n";
+    cout << "This is " << toppingCounter << " Addition.\n";
+    for (const Topping t : picked.toppings) {
+      cout << counter << ". Addition name: " << t.name << " | ";
+      cout << "Addition price: " << t.price << endl;
+      counter++;
+    }
+    cout << "Please enter an addition or 0 to leave: " << picked.toppings.size()
+         << ": ";
+    option = inputValidation(0, picked.toppings.size());
+    if (option != 0) {
+      int index = option - 1;
+      choosenToppings.push_back(picked.toppings[index]);
+      toppingCounter++;
+    }
+  } while (option != 0);
+  return choosenToppings;
+}
+
+void sidesSelection(vector<OrderItem> &order) {
+  if (categories[Sides].items.empty()) {
+    cout << "Sorry there are no available sies currently.\n";
+  }
+  int option;
+  do {
+    cout << "\n\n==== SIDE MENU ====\n";
+    printCategoryInfo(Sides);
+    cout << "Please enter a side option or 0 to leave: ";
+    option = inputValidation(0, categories[Sides].items.size());
+    if (option != 0) {
+      int index = option - 1;
+      const MenuItem &picked = categories[Sides].items[index];
+      OrderItem newItem;
+      newItem.name = picked.name;
+      newItem.name = picked.price;
+      cout << newItem.name << " Added to order.";
+    }
+  } while (option != 0);
+}
+
+void drinksSelection(vector<OrderItem> &order) {
+  if (categories[Drinks].items.empty()) {
+    cout << "Sorry there are no available drinks currently.\n";
+  }
+  int option;
+  do {
+    cout << "\n\n==== DRINKS MENU ====\n";
+    printCategoryInfo(Drinks);
+    cout << "Please enter drink or 0 to leave: ";
+    option = inputValidation(0, categories[Drinks].items.size());
+    if (option != 0) {
+      int index = option - 1;
+      const MenuItem &picked = categories[Sides].items[index];
+      OrderItem newItem;
+      newItem.name = picked.name;
+      newItem.price = picked.price;
+      order.push_back(newItem);
+      cout << newItem.name << " added to order.\n";
+    }
+  } while (option != 0);
 }
