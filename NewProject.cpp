@@ -301,12 +301,8 @@ void modifyOrderMenu(vector<OrderItem> &order) {
     cout << "Enter your choice: ";
     option = inputValidation(1, 2);
     if (option != 2) {
-      int choice;
-      if (order.empty()) {
-        cout << "\n\nOrder empty.\n";
-        return;
-      }
-      do {
+      if (!order.empty()) {
+        int choice;
         printOrder(order);
         cout << "Please enter a item to edit or 0 to leave: ";
         choice = inputValidation(0, order.size());
@@ -314,7 +310,9 @@ void modifyOrderMenu(vector<OrderItem> &order) {
           int index = choice - 1;
           modifyItem(order, index);
         }
-      } while (choice != 0 && !order.empty());
+      } else {
+        cout << "\n\nOrder empty.\n";
+      }
     }
   } while (option != 2);
 }
@@ -338,17 +336,13 @@ void modifyItem(vector<OrderItem> &order, int index) {
     break;
   case 3:
     modifyDelMeal(order, index);
-    break;
+    return;
   case 4:
     break;
   }
 }
 
 void modifyItemQuantity(vector<OrderItem> &order, int index) {
-  if (order.empty()) {
-    cout << "\n\nOrder empty.\n";
-    return;
-  }
   int quantity;
   cout << "Please enter new quantity for " << order[index].name << ":";
   while (!(cin >> order[index].quantity) || order[index].quantity <= 0) {
@@ -359,10 +353,6 @@ void modifyItemQuantity(vector<OrderItem> &order, int index) {
 }
 
 void modifyItemTopping(vector<OrderItem> &order, int index) {
-  if (order.empty()) {
-    cout << "\n\nOrder empty.\n";
-    return;
-  }
 
   if (categories[order[index].category]
           .items[order[index].originalIndex]
@@ -391,17 +381,12 @@ void modifyItemTopping(vector<OrderItem> &order, int index) {
 }
 
 void modifyItemAddTop(vector<OrderItem> &order, int index) {
-  if (order.empty()) {
-    cout << "\n\nOrder empty.\n";
-    return;
-  }
   const MenuItem &picked = categories[Mains].items[order[index].originalIndex];
   if (picked.toppings.empty()) {
     cout << "\n\nNo avalible addition to this meal.\n\n";
     return;
   }
   int option;
-  int counter = 1;
   printToppings(picked.toppings);
   cout << "Please enter an option or 0 to leave: ";
   option = inputValidation(0, picked.toppings.size());
@@ -412,18 +397,13 @@ void modifyItemAddTop(vector<OrderItem> &order, int index) {
 }
 
 void modifyDelTop(vector<OrderItem> &order, int index) {
-  if (order.empty()) {
-    cout << "\n\nOrder empty.\n";
-    return;
-  }
   if (order[index].choosenToppings.empty()) {
     cout << "\n\nNo avalible addition to this meal.\n\n";
     return;
   }
   int option;
-  int counter = 1;
   printToppings(order[index].choosenToppings);
-  cout << "Please enter an option or 0 to leave";
+  cout << "Please enter an option or 0 to leave: ";
   option = inputValidation(0, order[index].choosenToppings.size());
   if (option != 0) {
     int optionIndex = option - 1;
@@ -433,9 +413,5 @@ void modifyDelTop(vector<OrderItem> &order, int index) {
 }
 
 void modifyDelMeal(vector<OrderItem> &order, int index) {
-  if (order.empty()) {
-    cout << "\n\nOrder empty.\n";
-    return;
-  }
   order.erase(order.begin() + index);
 }
