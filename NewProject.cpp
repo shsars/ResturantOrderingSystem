@@ -48,6 +48,7 @@ vector<Category> categories = {
 vector<MenuItem> loadCategory(const string &filename, const string &name);
 void startUp();
 // print info
+void printMainMenu();
 void printCategoryInfo(CategoryIndex i);
 void printToppings(const vector<Topping> &toppings);
 void printOrder(vector<OrderItem> &order);
@@ -73,18 +74,31 @@ float orderItemPrice(vector<OrderItem> &order, int index);
 
 int main() {
   startUp();
+  int option;
   do {
     {
       vector<OrderItem> order;
-      mainsSelection(order);
-      sidesSelection(order);
-      drinksSelection(order);
-      modifyOrderMenu(order);
-      saveOrder(order);
+      printMainMenu();
+      option = inputValidation(1, 3);
+
+      switch (option) {
+      case 1:
+        mainsSelection(order);
+        sidesSelection(order);
+        drinksSelection(order);
+        modifyOrderMenu(order);
+        if (!order.empty())
+          saveOrder(order);
+        break;
+      case 2:
+        break;
+      case 3:
+        cout << "Goodbye, Thank you for using the program.\n";
+        break;
+      }
     }
-  } while (true);
+  } while (option != 3);
   /*for (size_t i = 0; i < order.size(); i++) {
-    cout << order[i].name << " ";
     if (!order[i].choosenToppings.empty()) {
       for (size_t j = 0; j < order[i].choosenToppings.size(); j++) {
         cout << order[i].choosenToppings[j].name << " ";
@@ -140,6 +154,14 @@ void startUp() {
   for (Category &c : categories) {
     c.items = loadCategory(c.filename, c.name);
   }
+}
+
+void printMainMenu() {
+  cout << "\n\n==== MAIN MENU ====\n";
+  cout << "1. Customor.\n";
+  cout << "2. option\n";
+  cout << "3. Exit\n";
+  cout << "Enter option: ";
 }
 
 void printCategoryInfo(CategoryIndex i) {
