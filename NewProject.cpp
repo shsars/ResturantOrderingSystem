@@ -74,12 +74,16 @@ float orderItemPrice(vector<OrderItem> &order, int index);
 
 int main() {
   startUp();
-  vector<OrderItem> order;
-  mainsSelection(order);
-  sidesSelection(order);
-  drinksSelection(order);
-  modifyOrderMenu(order);
-  saveOrder(order);
+  do {
+    {
+      vector<OrderItem> order;
+      mainsSelection(order);
+      sidesSelection(order);
+      drinksSelection(order);
+      modifyOrderMenu(order);
+      saveOrder(order);
+    }
+  } while (true);
   /*for (size_t i = 0; i < order.size(); i++) {
     cout << order[i].name << " ";
     if (!order[i].choosenToppings.empty()) {
@@ -449,13 +453,15 @@ void saveOrder(vector<OrderItem> &order) {
     if (!order[i].choosenToppings.empty()) {
       for (size_t j = 0; j < order[i].choosenToppings.size(); j++) {
         file << " + " << order[i].choosenToppings[j].name;
-        totalOrderPrice += orderItemPrice(order, i);
       }
     }
+    totalOrderPrice += orderItemPrice(order, i);
     file << " = " << orderItemPrice(order, i) << " SAR " << endl;
   }
   file << "\nTotal: " << totalOrderPrice << " SAR " << endl;
   file << "-------------------------" << endl;
+
+  totalOrderPrice = 0;
   cout << "\n\n==== YOUR RECIEPT ====\n";
   cout << fixed << showpoint << setprecision(2);
   for (size_t i = 0; i < order.size(); i++) {
@@ -465,6 +471,7 @@ void saveOrder(vector<OrderItem> &order) {
         cout << " + " << order[i].choosenToppings[j].name;
       }
     }
+    totalOrderPrice += orderItemPrice(order, i);
     cout << " = " << orderItemPrice(order, i) << " SAR " << endl;
   }
   cout << "\nTotal: " << totalOrderPrice << " SAR " << endl;

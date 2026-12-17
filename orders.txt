@@ -23,3 +23,31 @@ Time: 2026-12-17 14:30:08
 
 Total: 0.00 SAR 
 -------------------------
+Order Number: 4
+Order ID: ORD-20261217-4
+Time: 2026-12-17 14:32:17
+  1 x Turtle Soup = 24.00 SAR 
+  1 x Turtle Nuggets = 10.00 SAR 
+  1 x Pepsi = 2.00 SAR 
+
+Total: 0.00 SAR 
+-------------------------
+Order Number: 5
+Order ID: ORD-20261217-5
+Time: 2026-12-17 14:35:03
+  1 x Turtle Soup = 24.00 SAR 
+  1 x Fries = 12.00 SAR 
+  1 x Pepsi = 2.00 SAR 
+
+Total: 38.00 SAR 
+-------------------------
+Order Number: 6
+Order ID: ORD-20261217-6
+Time: 2026-12-17 14:37:27
+  1 x Turtle Soup = 24.00 SAR 
+  1 x Burger + Ketchup = 36.00 SAR 
+  1 x Fries + Spicey = 14.00 SAR 
+  1 x Pepsi = 2.00 SAR 
+
+Total: 76.00 SAR 
+-------------------------
