@@ -49,7 +49,7 @@ vector<MenuItem> loadCategory(const string &filename, const string &name);
 void startUp();
 // print info
 void printMainMenu();
-void printCategoryInfo(CategoryIndex i);
+void printCategoryInfo(int i);
 void printToppings(const vector<Topping> &toppings);
 void printOrder(vector<OrderItem> &order);
 // input valid
