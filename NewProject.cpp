@@ -4,7 +4,6 @@
 #include <fstream>
 #include <iomanip>
 #include <iostream>
-#include <iterator>
 #include <limits> // to ignore a cin for numeric limits basically means to infinite and beyond
 #include <sstream>
 #include <string> // to use string class
@@ -25,7 +24,6 @@ struct MenuItem {
   string name;
   float price = 0.0;
   vector<Topping> toppings;
-  string category;
 };
 
 struct OrderItem {
@@ -70,6 +68,9 @@ void modifyItemAddTop(vector<OrderItem> &order, int index);
 void modifyDelTop(vector<OrderItem> &order, int index);
 void modifyDelMeal(vector<OrderItem> &order, int index);
 
+void saveOrder(vector<OrderItem> &order);
+float orderItemPrice(vector<OrderItem> &order, int index);
+
 int main() {
   startUp();
   vector<OrderItem> order;
@@ -77,7 +78,8 @@ int main() {
   sidesSelection(order);
   drinksSelection(order);
   modifyOrderMenu(order);
-  for (size_t i = 0; i < order.size(); i++) {
+  saveOrder(order);
+  /*for (size_t i = 0; i < order.size(); i++) {
     cout << order[i].name << " ";
     if (!order[i].choosenToppings.empty()) {
       for (size_t j = 0; j < order[i].choosenToppings.size(); j++) {
@@ -85,7 +87,7 @@ int main() {
       }
     }
     cout << endl;
-  }
+  }*/
   return 0;
 }
 
@@ -414,4 +416,67 @@ void modifyDelTop(vector<OrderItem> &order, int index) {
 
 void modifyDelMeal(vector<OrderItem> &order, int index) {
   order.erase(order.begin() + index);
+}
+
+void saveOrder(vector<OrderItem> &order) {
+  int orderNumber = 0;
+  float totalOrderPrice = 0;
+
+  time_t now = time(0);
+  tm *t = localtime(&now);
+
+  char date[9];
+  strftime(date, sizeof(date), "%Y%m%d", t);
+  string orderID = "ORD-" + string(date) + "-" + to_string(orderNumber);
+
+  ofstream file("orders.txt", ios::app);
+  if (!file) {
+    cout << "Error opening orders.txt for writing." << endl;
+    return;
+  }
+
+  file << fixed << setprecision(2);
+  file << "Order Number: " << orderNumber << endl;
+  file << "Order ID: " << orderID << endl;
+  char timeText[20];
+  strftime(timeText, sizeof(timeText), "%Y-%m-%d %H:%M:%S", t);
+  file << "Time: " << timeText << endl;
+
+  file << fixed << showpoint << setprecision(2);
+  for (size_t i = 0; i < order.size(); i++) {
+    file << "  " << order[i].quantity << " x " << order[i].name;
+    if (!order[i].choosenToppings.empty()) {
+      for (size_t j = 0; j < order[i].choosenToppings.size(); j++) {
+        file << " + " << order[i].choosenToppings[j].name;
+        totalOrderPrice += orderItemPrice(order, i);
+      }
+    }
+    file << " = " << orderItemPrice(order, i) << " SAR " << endl;
+  }
+  file << "\nTotal: " << totalOrderPrice << " SAR " << endl;
+  file << "-------------------------" << endl;
+  cout << "\n\n==== YOUR RECIEPT ====\n";
+  cout << fixed << showpoint << setprecision(2);
+  for (size_t i = 0; i < order.size(); i++) {
+    cout << "  " << order[i].quantity << " x " << order[i].name;
+    if (!order[i].choosenToppings.empty()) {
+      for (size_t j = 0; j < order[i].choosenToppings.size(); j++) {
+        cout << " + " << order[i].choosenToppings[j].name;
+      }
+    }
+    cout << " = " << orderItemPrice(order, i) << " SAR " << endl;
+  }
+  cout << "\nTotal: " << totalOrderPrice << " SAR " << endl;
+  cout << "Order ID: " << orderID << endl;
+}
+
+float orderItemPrice(vector<OrderItem> &order, int index) {
+  float totalPrice = 0;
+  totalPrice += order[index].price;
+  if (!order[index].choosenToppings.empty()) {
+    for (size_t j = 0; j < order[index].choosenToppings.size(); j++) {
+      totalPrice += order[index].choosenToppings[j].price;
+    }
+  }
+  return totalPrice;
 }
