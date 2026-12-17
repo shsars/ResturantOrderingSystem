@@ -55,8 +55,8 @@ void printOrder(vector<OrderItem> &order);
 // input valid
 int inputValidation(int min, int max);
 // Selection screens
+void Selection(vector<OrderItem> &order, int category);
 vector<Topping> toppingSelection(const MenuItem &picked);
-void Selection(vector<OrderItem> &order, CategoryIndex category);
 // Order Modification
 void modifyOrderMenu(vector<OrderItem> &order);
 void modifyItem(vector<OrderItem> &order, int index);
@@ -70,6 +70,18 @@ void saveOrder(vector<OrderItem> &order);
 int getNextOrderNumber();
 float orderItemPrice(vector<OrderItem> &order, int index);
 
+void adminMenu();
+void editCategories();
+void editCategory(int index);
+void editCategoryItem(int categoryIndex, int index);
+void editCategoryItemName(int categoryIndex, int index);
+void editCategoryItemToppings(int categoryIndex, int index);
+void editCategoryItemAddTopping(int categoryIndex, int index);
+// TODO: make these, ITS YOUR TURN! -All Might
+void editCategoryItemDelTopping(int categoryIndex, int index);
+void editCategoryItemPrice(int categoryIndex, int index);
+void editCategoryItemDel(int categoryIndex, int index);
+
 int main() {
   startUp();
   int option;
@@ -81,14 +93,15 @@ int main() {
 
       switch (option) {
       case 1:
-        Selection(order, Mains);
-        Selection(order, Sides);
-        Selection(order, Drinks);
+        for (size_t i = 0; i < categories.size(); i++) {
+          Selection(order, i);
+        }
         modifyOrderMenu(order);
         if (!order.empty())
           saveOrder(order);
         break;
       case 2:
+        adminMenu();
         break;
       case 3:
         cout << "Goodbye, Thank you for using the program.\n";
@@ -96,14 +109,6 @@ int main() {
       }
     }
   } while (option != 3);
-  /*for (size_t i = 0; i < order.size(); i++) {
-    if (!order[i].choosenToppings.empty()) {
-      for (size_t j = 0; j < order[i].choosenToppings.size(); j++) {
-        cout << order[i].choosenToppings[j].name << " ";
-      }
-    }
-    cout << endl;
-  }*/
   return 0;
 }
 
@@ -162,7 +167,7 @@ void printMainMenu() {
   cout << "Enter option: ";
 }
 
-void printCategoryInfo(CategoryIndex i) {
+void printCategoryInfo(int i) {
   int counter = 1;
   for (MenuItem it : categories[i].items) {
     cout << fixed << showpoint << setprecision(2);
@@ -205,7 +210,7 @@ int inputValidation(int min, int max) {
   return option;
 }
 
-void Selection(vector<OrderItem> &order, CategoryIndex category) {
+void Selection(vector<OrderItem> &order, int category) {
   int option;
   if (categories[category].items.empty()) {
     cout << "Sorry there are no available main meals currently.\n";
@@ -468,3 +473,130 @@ float orderItemPrice(vector<OrderItem> &order, int index) {
   }
   return totalPrice;
 }
+
+void adminMenu() {
+  int option;
+  do {
+    cout << "\n\n==== ADMIN MENU ====\n";
+    cout << "1. Edit categories.\n";
+    cout << "2. Show orders.\n";
+    cout << "3. Exit.\n";
+    cout << "Enter an option: ";
+    option = inputValidation(1, 3);
+    switch (option) {
+    case 1:
+      editCategories();
+      break;
+    case 2:
+      break;
+    case 3:
+      break;
+    }
+  } while (option != 3);
+}
+
+void editCategories() {
+  int option;
+  cout << "\n\nWhat category would you like to edit?\n";
+  cout << "1. Mains.\n";
+  cout << "2. Sides.\n";
+  cout << "3. Drinks.\n";
+  cout << "4. Exit.\n";
+  cout << "Enter an option: ";
+  option = inputValidation(1, 4);
+  switch (option) {
+  case 1:
+    editCategory(option - 1);
+    break;
+  case 2:
+    editCategory(option - 1);
+    break;
+  case 3:
+    editCategory(option - 1);
+    break;
+  case 4:
+    break;
+  }
+}
+
+void editCategory(int categoryIndex) {
+  int option;
+  do {
+    cout << "\n\n==== Current Menu ====\n";
+    printCategoryInfo(categoryIndex);
+    cout << "Enter an option or 0 to leave: ";
+    option = inputValidation(0, categories[categoryIndex].items.size());
+
+  } while (option != 0);
+}
+
+void editCategoryItem(int categoryIndex, int index) {
+  int option;
+  do {
+    cout << "\n\n ==== Edit Category Item ====\n";
+    cout << "Current Item: " << categories[categoryIndex].items[index].name
+         << endl;
+    cout << "1. Edit item name.\n";
+    cout << "2. Edit Toppings.\n";
+    cout << "3. Edit Price.\n";
+    cout << "4. Exit.\n";
+    option = inputValidation(1, 4);
+    switch (option) {
+    case 1:
+      editCategoryItemName(categoryIndex, index);
+      break;
+    case 2:
+      break;
+    case 3:
+      break;
+    case 4:
+      break;
+    }
+  } while (option != 4);
+}
+
+void editCategoryItemName(int categoryIndex, int index) {
+  string name;
+  cout << "Please enter a new name for this item: ";
+  getline(cin, name);
+  categories[categoryIndex].items[index].name = name;
+}
+
+void editCategoryItemToppings(int categoryIndex, int index) {
+  int option;
+  do {
+    cout << "\n\n ==== Edit Toppings Menu ====\n";
+    cout << "1. Add topping.\n";
+    cout << "2. Remove topping.\n";
+    cout << "3. Exit.\n";
+    cout << "Enter an option: ";
+    option = inputValidation(1, 3);
+
+    switch (option) {
+    case 1:
+      editCategoryItemAddTopping(categoryIndex, index);
+      break;
+
+    case 2:
+      break;
+    case 3:
+      break;
+    }
+  } while (option != 3);
+}
+
+void editCategoryItemAddTopping(int categoryIndex, int index) {
+  Topping newTop;
+  cout << "Please enter a name for the new topping: ";
+  getline(cin, newTop.name);
+  cout << "Please enter a price for the new topping: ";
+  while (!(cin >> newTop.price) || newTop.price <= 0) {
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cout << "Please enter a postive: ";
+  }
+}
+
+void editCategoryItemDelTopping(int categoryIndex, int index) {}
+void editCategoryItemPrice(int categoryIndex, int index) {}
+void editCategoryItemDel(int categoryIndex, int index) {}
