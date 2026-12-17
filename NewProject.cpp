@@ -55,10 +55,8 @@ void printOrder(vector<OrderItem> &order);
 // input valid
 int inputValidation(int min, int max);
 // Selection screens
-void mainsSelection(vector<OrderItem> &order);
 vector<Topping> toppingSelection(const MenuItem &picked);
-void sidesSelection(vector<OrderItem> &order);
-void drinksSelection(vector<OrderItem> &order);
+void Selection(vector<OrderItem> &order, CategoryIndex category);
 // Order Modification
 void modifyOrderMenu(vector<OrderItem> &order);
 void modifyItem(vector<OrderItem> &order, int index);
@@ -83,9 +81,9 @@ int main() {
 
       switch (option) {
       case 1:
-        mainsSelection(order);
-        sidesSelection(order);
-        drinksSelection(order);
+        Selection(order, Mains);
+        Selection(order, Sides);
+        Selection(order, Drinks);
         modifyOrderMenu(order);
         if (!order.empty())
           saveOrder(order);
@@ -207,26 +205,26 @@ int inputValidation(int min, int max) {
   return option;
 }
 
-void mainsSelection(vector<OrderItem> &order) {
+void Selection(vector<OrderItem> &order, CategoryIndex category) {
   int option;
-  if (categories[Mains].items.empty()) {
+  if (categories[category].items.empty()) {
     cout << "Sorry there are no available main meals currently.\n";
     return;
   }
   do {
-    cout << "\n\n====== MAIN MENU ======\n";
-    printCategoryInfo(Mains);
-    cout << "Please enter an main meal or 0 to leave: ";
-    option = inputValidation(0, categories[Mains].items.size());
+    cout << "\n\n====== " << categories[category].name << " MENU ======\n";
+    printCategoryInfo(category);
+    cout << "Please enter an option or 0 to leave: ";
+    option = inputValidation(0, categories[category].items.size());
     if (option != 0) {
       int index = option - 1;
       OrderItem newItem;
       // picked is a reference to the picked item and its an alias to that
       // picked item
-      const MenuItem &picked = categories[Mains].items[index];
+      const MenuItem &picked = categories[category].items[index];
       newItem.name = picked.name;
       newItem.price = picked.price;
-      newItem.category = Mains;
+      newItem.category = category;
       newItem.originalIndex = index;
       newItem.choosenToppings = toppingSelection(picked);
       order.push_back(newItem);
@@ -265,60 +263,9 @@ vector<Topping> toppingSelection(const MenuItem &picked) {
   return choosenToppings;
 }
 
-void sidesSelection(vector<OrderItem> &order) {
-  if (categories[Sides].items.empty()) {
-    cout << "Sorry there are no available sies currently.\n";
-    return;
-  }
-  int option;
-  do {
-    cout << "\n\n==== SIDE MENU ====\n";
-    printCategoryInfo(Sides);
-    cout << "Please enter a side option or 0 to leave: ";
-    option = inputValidation(0, categories[Sides].items.size());
-    if (option != 0) {
-      int index = option - 1;
-      const MenuItem &picked = categories[Sides].items[index];
-      OrderItem newItem;
-      newItem.name = picked.name;
-      newItem.price = picked.price;
-      newItem.choosenToppings = toppingSelection(picked);
-      newItem.category = Sides;
-      newItem.originalIndex = index;
-      order.push_back(newItem);
-      cout << "\n\n" << newItem.name << " Added to order.";
-    }
-  } while (option != 0);
-}
-
-void drinksSelection(vector<OrderItem> &order) {
-  if (categories[Drinks].items.empty()) {
-    cout << "Sorry there are no available drinks currently.\n";
-    return;
-  }
-  int option;
-  do {
-    cout << "\n\n==== DRINKS MENU ====\n";
-    printCategoryInfo(Drinks);
-    cout << "Please enter drink or 0 to leave: ";
-    option = inputValidation(0, categories[Drinks].items.size());
-    if (option != 0) {
-      int index = option - 1;
-      const MenuItem &picked = categories[Drinks].items[index];
-      OrderItem newItem;
-      newItem.name = picked.name;
-      newItem.price = picked.price;
-      newItem.category = Drinks;
-      newItem.originalIndex = index;
-      order.push_back(newItem);
-      cout << newItem.name << " added to order.\n";
-    }
-  } while (option != 0);
-}
-
 void modifyOrderMenu(vector<OrderItem> &order) {
   if (order.empty()) {
-    cout << "Unable to modify because order is empty.\n";
+    cout << "\n\nUnable to modify because order is empty.\n";
     return;
   }
   int option;
