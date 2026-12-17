@@ -69,6 +69,7 @@ void modifyDelTop(vector<OrderItem> &order, int index);
 void modifyDelMeal(vector<OrderItem> &order, int index);
 
 void saveOrder(vector<OrderItem> &order);
+int getNextOrderNumber();
 float orderItemPrice(vector<OrderItem> &order, int index);
 
 int main() {
@@ -419,7 +420,7 @@ void modifyDelMeal(vector<OrderItem> &order, int index) {
 }
 
 void saveOrder(vector<OrderItem> &order) {
-  int orderNumber = 0;
+  int orderNumber = getNextOrderNumber();
   float totalOrderPrice = 0;
 
   time_t now = time(0);
@@ -468,6 +469,17 @@ void saveOrder(vector<OrderItem> &order) {
   }
   cout << "\nTotal: " << totalOrderPrice << " SAR " << endl;
   cout << "Order ID: " << orderID << endl;
+}
+
+int getNextOrderNumber() {
+  ifstream file("orders.txt");
+  string line;
+  int count = 0;
+  while (getline(file, line)) {
+    if (line.find("Order Number:") == 0)
+      count++;
+  }
+  return count + 1;
 }
 
 float orderItemPrice(vector<OrderItem> &order, int index) {
