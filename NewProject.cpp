@@ -1,4 +1,3 @@
-#include <cctype> // just for tolower() func, whole library just for one func crazy
 #include <cstdlib>
 #include <ctime> // to get the exact time of the order
 #include <fstream>
@@ -460,6 +459,7 @@ void saveOrder(vector<OrderItem> &order) {
   }
   file << "\nTotal: " << totalOrderPrice << " SAR " << endl;
   file << "-------------------------" << endl;
+  file.close();
 
   totalOrderPrice = 0;
   cout << "\n\n==== YOUR RECIEPT ====\n";
