@@ -45,7 +45,7 @@ vector<Category> categories = {
     {"Drinks", "drinks.txt"},
 };
 // start up and load
-vector<MenuItem> loadCategory(const string &filename, const string &name);
+vector<MenuItem> loadCategory(const string &filename);
 void startUp();
 // print info
 void printMainMenu();
