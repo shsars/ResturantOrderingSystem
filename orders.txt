@@ -1,0 +1,26 @@
+Order Number: 1
+Order ID: ORD-20261217-1
+Time: 2026-12-17 16:27:00
+  1 x Turtle Soup + Extra Salt = 26.00 SAR 
+  1 x Fries + Spicey = 14.00 SAR 
+  1 x Pepsi = 2.00 SAR 
+
+Total: 42.00 SAR 
+-------------------------
+Order Number: 2
+Order ID: ORD-20261217-2
+Time: 2026-12-17 18:15:08
+  1 x Turtle Soup + Cheese + Extra Salt = 28.00 SAR 
+  1 x Fries + Spicey = 14.00 SAR 
+  1 x Pepsi = 2.00 SAR 
+
+Total: 44.00 SAR 
+-------------------------
+Order Number: 3
+Order ID: ORD-20261217-3
+Time: 2026-12-17 18:15:53
+  1 x Burger + Ketchup = 36.00 SAR 
+  1 x Pepsi = 2.00 SAR 
+
+Total: 38.00 SAR 
+-------------------------

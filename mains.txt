@@ -1,0 +1,20 @@
+Turtle Soup,24
++Extra Salt,2
++Cheese,2
+Turtle Steak,34
++Extra Salt,2
+Smoked Turtle Meat,32
++Extra Salt,2
+Turtle Gravy And Rice,45
++Extra Salt,2
+Turtle Etouffee,35
++Extra Salt,2
+Frog Legs,12
++Extra Salt,1
+Fish Legs,15
++Extra Salt,2
+Turtle Blood,5
++Extra Salt,2
+Burger,23
++Ketchup,13
++Cheese,12
