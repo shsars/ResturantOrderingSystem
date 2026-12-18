@@ -583,6 +583,7 @@ void editCategoryItem(int categoryIndex, int index) {
       editCategoryItemPrice(categoryIndex, index);
       break;
     case 4:
+    	editCategoryItemDel(categoryIndex, index);
       break;
     }
   } while (option != 4);
@@ -614,6 +615,7 @@ void editCategoryItemToppings(int categoryIndex, int index) {
       break;
 
     case 2:
+    	editCategoryItemDelTopping(categoryIndex, index); 
       break;
     case 3:
       break;
@@ -638,6 +640,51 @@ void editCategoryItemAddTopping(int categoryIndex, int index) {
 }
 
 // TODO:
-void editCategoryItemDelTopping(int categoryIndex, int index) {}
-void editCategoryItemPrice(int categoryIndex, int index) {}
-void editCategoryItemDel(int categoryIndex, int index) {}
+void editCategoryItemDelTopping(int categoryIndex, int index) 
+{
+	MenuItem &picked = categories[categoryIndex].items[index];
+	
+	if(picked.toppings.empty()){
+		cout << "\n\nNo available additions for this meal.\n\n";
+		return ;
+	}
+	printToppings(picked.toppings);
+	cout << "Please enter a topping number to delete or 0 to cancel: ";
+	int option = inputValidation(0, picked.toppings.size());
+	if(option !=0)
+	{
+		int toppingIndex = option -1;
+		string deletedName = picked.toppings[toppingIndex].name;
+		picked.toppings.erase(picked.toppings.begin()+ toppingIndex);
+		cout << "\"" << deletedName << "\" removed from toppings.\n";
+		
+	}
+}
+void editCategoryItemPrice(int categoryIndex, int index) 
+{
+	MenuItem &picked = categories[categoryIndex].items[index];
+	float newPrice;
+	cout << "\nCurrent price for \"" << picked.name << "\": " << fixed << showpoint << setprecision(2) << picked.price << " SAR\n";
+	cout << "Please enter a new price: ";
+	
+	while(!(cin >> newPrice) || newPrice <=0)
+	{
+		cin.clear();
+		cin.ignore(numeric_limits<streamsize>::max(), '\n');
+		cout << "Please enter a positive value: ";
+	}
+	picked.price = newPrice;
+	cout << "Price updated successfully.\n";
+}
+void editCategoryItemDel(int categoryIndex, int index)
+ {
+ 	vector<MenuItem> &item=categories[categoryIndex].items;
+ 	if(index < 0 || index >= static_cast<int>(item.size()))
+ 	{
+ 		cout << "Invalid item index.\n";
+ 		return ;
+	 }
+	 string deletedName = item[index].name;
+	 item.erase(item.begin()+index);
+	 cout << "\"" << deletedName << "\" deleted from category.\n";
+ }
