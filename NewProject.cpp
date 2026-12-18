@@ -70,6 +70,10 @@ void saveOrder(vector<OrderItem> &order);
 int getNextOrderNumber();
 float orderItemPrice(vector<OrderItem> &order, int index);
 
+// TODO: make the login menu if it needs another function to get a password and
+// username from a file, make it.
+void login();
+
 void adminMenu();
 void editCategories();
 void editCategory(int index);
@@ -162,7 +166,7 @@ void startUp() {
 void printMainMenu() {
   cout << "\n\n==== MAIN MENU ====\n";
   cout << "1. Customor.\n";
-  cout << "2. option\n";
+  cout << "2. Admin\n";
   cout << "3. Exit\n";
   cout << "Enter option: ";
 }
@@ -474,13 +478,15 @@ float orderItemPrice(vector<OrderItem> &order, int index) {
   return totalPrice;
 }
 
+// TODO:
+void login() {}
+
 void adminMenu() {
   int option;
   do {
     cout << "\n\n==== ADMIN MENU ====\n";
     cout << "1. Edit categories.\n";
-    cout << "2. Show orders.\n";
-    cout << "3. Exit.\n";
+    cout << "2. Exit.\n";
     cout << "Enter an option: ";
     option = inputValidation(1, 3);
     switch (option) {
@@ -489,10 +495,8 @@ void adminMenu() {
       break;
     case 2:
       break;
-    case 3:
-      break;
     }
-  } while (option != 3);
+  } while (option != 2);
 }
 
 void editCategories() {
@@ -526,7 +530,10 @@ void editCategory(int categoryIndex) {
     printCategoryInfo(categoryIndex);
     cout << "Enter an option or 0 to leave: ";
     option = inputValidation(0, categories[categoryIndex].items.size());
-
+    if (option != 0) {
+      int index = option - 1;
+      editCategoryItem(categoryIndex, index);
+    }
   } while (option != 0);
 }
 
@@ -540,14 +547,17 @@ void editCategoryItem(int categoryIndex, int index) {
     cout << "2. Edit Toppings.\n";
     cout << "3. Edit Price.\n";
     cout << "4. Exit.\n";
+    cout << "Enter an option: ";
     option = inputValidation(1, 4);
     switch (option) {
     case 1:
       editCategoryItemName(categoryIndex, index);
       break;
     case 2:
+      editCategoryItemToppings(categoryIndex, index);
       break;
     case 3:
+      editCategoryItemPrice(categoryIndex, index);
       break;
     case 4:
       break;
@@ -557,9 +567,12 @@ void editCategoryItem(int categoryIndex, int index) {
 
 void editCategoryItemName(int categoryIndex, int index) {
   string name;
+  MenuItem &picked = categories[categoryIndex].items[index];
+  cin.clear();
+  cin.ignore(numeric_limits<streamsize>::max(), '\n');
   cout << "Please enter a new name for this item: ";
   getline(cin, name);
-  categories[categoryIndex].items[index].name = name;
+  picked.name = name;
 }
 
 void editCategoryItemToppings(int categoryIndex, int index) {
@@ -587,6 +600,9 @@ void editCategoryItemToppings(int categoryIndex, int index) {
 
 void editCategoryItemAddTopping(int categoryIndex, int index) {
   Topping newTop;
+  MenuItem &picked = categories[categoryIndex].items[index];
+  cin.clear();
+  cin.ignore(numeric_limits<streamsize>::max(), '\n');
   cout << "Please enter a name for the new topping: ";
   getline(cin, newTop.name);
   cout << "Please enter a price for the new topping: ";
@@ -595,8 +611,10 @@ void editCategoryItemAddTopping(int categoryIndex, int index) {
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
     cout << "Please enter a postive: ";
   }
+  picked.toppings.push_back(newTop);
 }
 
+// TODO:
 void editCategoryItemDelTopping(int categoryIndex, int index) {}
 void editCategoryItemPrice(int categoryIndex, int index) {}
 void editCategoryItemDel(int categoryIndex, int index) {}
