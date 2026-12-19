@@ -24,3 +24,20 @@ Time: 2026-12-17 18:15:53
 
 Total: 38.00 SAR 
 -------------------------
+Order Number: 4
+Order ID: ORD-20261219-4
+Time: 2026-12-19 13:36:55
+  1 x Original Burger + Ketchup + Lettuce = 21.00 SAR 
+  1 x Dino Nuggets + Ketchup = 8.00 SAR 
+  1 x Fries + Ketchup = 7.00 SAR 
+  1 x Cola = 4.00 SAR 
+
+Total: 40.00 SAR 
+-------------------------
+Order Number: 5
+Order ID: ORD-20261219-5
+Time: 2026-12-19 13:40:10
+  1 x Water = 1.00 SAR 
+
+Total: 1.00 SAR 
+-------------------------
