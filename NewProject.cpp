@@ -45,8 +45,10 @@ vector<Category> categories = {
     {"Drinks", "drinks.txt"},
 };
 // start up and load
-vector<MenuItem> loadCategory(const string &filename, const string &name);
+vector<MenuItem> loadCategory(const string &filename);
 void startUp();
+void updateCategory(const string &filename);
+void updateCategories();
 // print info
 void printMainMenu();
 void printCategoryInfo(int i);
@@ -105,6 +107,7 @@ int main() {
         break;
       case 2:
         adminMenu();
+        updateCategories();
         break;
       case 3:
         cout << "Goodbye, Thank you for using the program.\n";
@@ -115,7 +118,7 @@ int main() {
   return 0;
 }
 
-vector<MenuItem> loadCategory(const string &filename, const string &name) {
+vector<MenuItem> loadCategory(const string &filename) {
   ifstream read(filename);
   if (!read.is_open()) {
     cout << "Couldn't open " << filename
@@ -158,7 +161,27 @@ vector<MenuItem> loadCategory(const string &filename, const string &name) {
 
 void startUp() {
   for (Category &c : categories) {
-    c.items = loadCategory(c.filename, c.name);
+    c.items = loadCategory(c.filename);
+  }
+}
+
+void updateCategory(const string &filename, const int index) {
+  ofstream write;
+  write.open(filename);
+  for (MenuItem item : categories[index].items) {
+    write << item.name << ',' << item.price << endl;
+    if (!item.toppings.empty()) {
+      for (Topping t : item.toppings) {
+        write << '+' << t.name << ',' << item.price << endl;
+      }
+    }
+  }
+  write.close();
+}
+
+void updateCategories() {
+  for (int i = 0; i < categories.size(); i++) {
+    updateCategory(categories[i].filename, i);
   }
 }
 
@@ -610,7 +633,7 @@ void editCategoryItemAddTopping(int categoryIndex, int index) {
   while (!(cin >> newTop.price) || newTop.price <= 0) {
     cin.clear();
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    cout << "Please enter a postive: ";
+    cout << "Please enter a postive value: ";
   }
   picked.toppings.push_back(newTop);
 }
