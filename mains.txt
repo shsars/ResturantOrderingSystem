@@ -1,20 +1,65 @@
-Turtle Soup,24
-+Extra Salt,2
-+Cheese,2
-Turtle Steak,34
-+Extra Salt,2
-Smoked Turtle Meat,32
-+Extra Salt,2
-Turtle Gravy And Rice,45
-+Extra Salt,2
-Turtle Etouffee,35
-+Extra Salt,2
-Frog Legs,12
-+Extra Salt,1
-Fish Legs,15
-+Extra Salt,2
-Turtle Blood,5
-+Extra Salt,2
-Burger,23
-+Ketchup,13
-+Cheese,12
+Original Burger,18.00,
++Ketchup,1.00
++Cheese,3.00
++Lettuce,2.00
++Mayo,1.00
++Spicy,1.00
+Honey Burger,20.00
++Extra Honey,1.00
++Ketchup,1.00
++Cheese,3.00
++Lettuce,2.00
++Mayo,1.00
++Spicy,1.00
+Beef Burger,18.00
++Ketchup,1.00
++Cheese,3.00
++Onion,2.00
++Mayo,1.00
++Spicy,1.00
+Chicken Shawerma,7.00
++Ketchup,1.00
++Cheese,3.00
++Lettuce,2.00
++Mayo,1.00
++Garlic,1.00
++Spicy,1.00
+Beef Shawerma,7.00
++Ketchup,1.00
++Cheese,3.00
++Onion,2.00
++Mayo,1.00
++Garlic,1.00
++Spicy,1.00
+Chicken Pizza,17.00
++Extra Chicken,1.00
++Extra Cheese,1.00
+Vegetarian Pizza,15.00
++Extra Mushroom,2.00
++Extra Bell Peppers,2.00
++Extra Onion,2.00
++Extra olives,2.00
+Paparoni Pizza,18.50
++Extra Paparoni,3.00
++Extra Cheese,2.00
+Cheese Pizza,15.00
++Extra Cheese,2.00
+Chicken Breast,15.00
++Garlic,1.00
++Spicy,1.00
+Beef Kebab Sandwich,9.75
++Ketchup,1.00
++Cheese,3.00
++Onion,2.00
++Mayo,1.00
++Garlic,1.00
++Spicy,1.00
+Chicken Kebab Sandwich,9.00
++Ketchup,1.00
++Cheese,3.00
++Lettuce,2.00
++Mayo,1.00
++Garlic,1.00
++Spicy,1.00
+
+

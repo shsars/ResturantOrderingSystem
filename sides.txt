@@ -1,4 +1,13 @@
-Fries,12
-+Spicey,2
-Turtle Nuggets,10
-Crispy Turtle Pellets,14
+Turtle Nuggets,8.00
++Ketchup,2.00
++Garlic,2.00
++Spicy,1.00
+Dino Nuggets,8.00
++Ketchup,2.00
++Garlic,2.00
++Spicy,1.00
+Fries,6.50
++Ketchup,2.00
++Cheese,2.00
++Spicy,1.00
+
