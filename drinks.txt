@@ -1,1 +1,11 @@
-Pepsi,2
+Water,1.00
+Apple Juice,2.00
+Orange Juice,2.00
+Mango Juice,2.00
+Pepsi,4.00
+Pepsi Diet,4.00
+Cola,4.00
+Cola Diet,4.00
+7 Up,4.00
+7 Up Diet,4.00
+Mountain Dew,4.00
