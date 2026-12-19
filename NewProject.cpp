@@ -39,6 +39,7 @@ struct Category {
   string filename;
   vector<MenuItem> items;
 };
+// Main vecotr
 vector<Category> categories = {
     {"Mains", "mains.txt"},
     {"Sides", "sides.txt"},
@@ -72,11 +73,13 @@ void saveOrder(vector<OrderItem> &order);
 int getNextOrderNumber();
 float orderItemPrice(vector<OrderItem> &order, int index);
 
-// TODO: make the login menu if it needs another function to get a password and
-// username from a file, make it.
+// Admin menu
 void login();
-
 void adminMenu();
+// TODO:
+void editCategoryMenu(int categoryIndex);
+void editCategoryAddItem(int categoryIndex);
+
 void editCategories();
 void editCategory(int index);
 void editCategoryItem(int categoryIndex, int index);
@@ -500,7 +503,6 @@ float orderItemPrice(vector<OrderItem> &order, int index) {
   return totalPrice;
 }
 
-// TODO:
 void login() {}
 
 void adminMenu() {
@@ -530,19 +532,43 @@ void editCategories() {
   cout << "4. Exit.\n";
   cout << "Enter an option: ";
   option = inputValidation(1, 4);
+  if (option != 4)
+    editCategoryMenu(option - 1);
+}
+
+void editCategoryMenu(int CategoryIndex) {
+  int option;
+  cout << "\n\nWhat would you like to do?\n";
+  cout << "1. Edit category.\n";
+  cout << "2. Add Item.\n";
+  cout << "3. Exit.\n";
+  cout << "Enter an option: ";
+  option = inputValidation(1, 3);
   switch (option) {
   case 1:
-    editCategory(option - 1);
+    editCategory(CategoryIndex);
     break;
   case 2:
-    editCategory(option - 1);
+    editCategoryAddItem(CategoryIndex);
     break;
   case 3:
-    editCategory(option - 1);
-    break;
-  case 4:
     break;
   }
+}
+
+void editCategoryAddItem(int categoryIndex) {
+  MenuItem newItem;
+  cin.clear();
+  cin.ignore(numeric_limits<streamsize>::max(), '\n');
+  cout << "Please enter a name for the new item: ";
+  getline(cin, newItem.name);
+  cout << "Please enter a price for the new item: ";
+  while (!(cin >> newItem.price) || newItem.price <= 0) {
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cout << "Please enter a postive value: ";
+  }
+  categories[categoryIndex].items.push_back(newItem);
 }
 
 void editCategory(int categoryIndex) {
@@ -568,9 +594,10 @@ void editCategoryItem(int categoryIndex, int index) {
     cout << "1. Edit item name.\n";
     cout << "2. Edit Toppings.\n";
     cout << "3. Edit Price.\n";
-    cout << "4. Exit.\n";
+    cout << "4. Delete item.\n";
+    cout << "5. Exit.\n";
     cout << "Enter an option: ";
-    option = inputValidation(1, 4);
+    option = inputValidation(1, 5);
     switch (option) {
     case 1:
       editCategoryItemName(categoryIndex, index);
@@ -585,7 +612,7 @@ void editCategoryItem(int categoryIndex, int index) {
       editCategoryItemDel(categoryIndex, index);
       break;
     }
-  } while (option != 4);
+  } while (option != 5);
 }
 
 void editCategoryItemName(int categoryIndex, int index) {
