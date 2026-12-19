@@ -109,7 +109,7 @@ int main() {
           saveOrder(order);
         break;
       case 2:
-        adminMenu();
+        login();
         updateCategories();
         break;
       case 3:
