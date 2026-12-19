@@ -1,65 +1,63 @@
-Original Burger,18.00,
-+Ketchup,1.00
-+Cheese,3.00
-+Lettuce,2.00
-+Mayo,1.00
-+Spicy,1.00
-Honey Burger,20.00
-+Extra Honey,1.00
-+Ketchup,1.00
-+Cheese,3.00
-+Lettuce,2.00
-+Mayo,1.00
-+Spicy,1.00
-Beef Burger,18.00
-+Ketchup,1.00
-+Cheese,3.00
-+Onion,2.00
-+Mayo,1.00
-+Spicy,1.00
-Chicken Shawerma,7.00
-+Ketchup,1.00
-+Cheese,3.00
-+Lettuce,2.00
-+Mayo,1.00
-+Garlic,1.00
-+Spicy,1.00
-Beef Shawerma,7.00
-+Ketchup,1.00
-+Cheese,3.00
-+Onion,2.00
-+Mayo,1.00
-+Garlic,1.00
-+Spicy,1.00
-Chicken Pizza,17.00
-+Extra Chicken,1.00
-+Extra Cheese,1.00
-Vegetarian Pizza,15.00
-+Extra Mushroom,2.00
-+Extra Bell Peppers,2.00
-+Extra Onion,2.00
-+Extra olives,2.00
-Paparoni Pizza,18.50
-+Extra Paparoni,3.00
-+Extra Cheese,2.00
-Cheese Pizza,15.00
-+Extra Cheese,2.00
-Chicken Breast,15.00
-+Garlic,1.00
-+Spicy,1.00
+Original Burger,18
++Ketchup,2
++Cheese,2
++Lettuce,2
++Mayo,2
++Spicy,2
+Honey Burger,20
++Extra Honey,2
++Ketchup,2
++Cheese,2
++Lettuce,2
++Mayo,2
++Spicy,2
+Beef Burger,18
++Ketchup,2
++Cheese,2
++Onion,2
++Mayo,2
++Spicy,2
+Chicken Shawerma,7
++Ketchup,2
++Cheese,2
++Lettuce,2
++Mayo,2
++Garlic,2
++Spicy,2
+Beef Shawerma,7
++Ketchup,2
++Cheese,2
++Onion,2
++Mayo,2
++Garlic,2
++Spicy,2
+Chicken Pizza,17
++Extra Chicken,2
++Extra Cheese,2
+Vegetarian Pizza,2
++Extra Mushroom,2
++Extra Bell Peppers,2
++Extra Onion,2
++Extra olives,2
+Paparoni Pizza,18.5
++Extra Paparoni,2
++Extra Cheese,2
+Cheese Pizza,15
++Extra Cheese,2
+Chicken Breast,2
++Garlic,2
++Spicy,2
 Beef Kebab Sandwich,9.75
-+Ketchup,1.00
-+Cheese,3.00
-+Onion,2.00
-+Mayo,1.00
-+Garlic,1.00
-+Spicy,1.00
-Chicken Kebab Sandwich,9.00
-+Ketchup,1.00
-+Cheese,3.00
-+Lettuce,2.00
-+Mayo,1.00
-+Garlic,1.00
-+Spicy,1.00
-
-
++Ketchup,2
++Cheese,2
++Onion,2
++Mayo,2
++Garlic,2
++Spicy,2
+Chicken Kebab Sandwich,9
++Ketchup,2
++Cheese,2
++Lettuce,2
++Mayo,2
++Garlic,2
++Spicy,2

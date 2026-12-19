@@ -1,13 +1,12 @@
-Turtle Nuggets,8.00
-+Ketchup,2.00
-+Garlic,2.00
-+Spicy,1.00
-Dino Nuggets,8.00
-+Ketchup,2.00
-+Garlic,2.00
-+Spicy,1.00
-Fries,6.50
-+Ketchup,2.00
-+Cheese,2.00
-+Spicy,1.00
-
+Turtle Nuggets,8
++Ketchup,2
++Garlic,2
++Spicy,2
+Dino Nuggets,8
++Ketchup,2
++Garlic,2
++Spicy,2
+Fries,6.5
++Ketchup,2
++Cheese,2
++Spicy,2

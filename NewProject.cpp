@@ -48,7 +48,7 @@ vector<Category> categories = {
 // start up and load
 vector<MenuItem> loadCategory(const string &filename);
 void startUp();
-void updateCategory(const string &filename);
+void updateCategory(const string &filename, const int index);
 void updateCategories();
 // print info
 void printMainMenu();
@@ -175,7 +175,7 @@ void updateCategory(const string &filename, const int index) {
     write << item.name << ',' << item.price << endl;
     if (!item.toppings.empty()) {
       for (Topping t : item.toppings) {
-        write << '+' << t.name << ',' << item.price << endl;
+        write << '+' << t.name << ',' << t.price << endl;
       }
     }
   }
@@ -190,7 +190,7 @@ void updateCategories() {
 
 void printMainMenu() {
   cout << "\n\n==== MAIN MENU ====\n";
-  cout << "1. Customor.\n";
+  cout << "1. Customer.\n";
   cout << "2. Admin\n";
   cout << "3. Exit\n";
   cout << "Enter option: ";
@@ -208,10 +208,10 @@ void printCategoryInfo(int i) {
 
 void printToppings(const vector<Topping> &toppings) {
   int counter = 1;
-  cout << "\n\n==== CURREMT TOPPINGS ====\n";
+  cout << "\n\n==== CURRENT TOPPINGS ====\n";
   for (Topping t : toppings) {
-    cout << counter << ". Addition name: " << t.name;
-    cout << " | Addition price: " << t.price << endl;
+    cout << counter << ". Topping name: " << t.name;
+    cout << " | Topping price: " << t.price << endl;
     counter++;
   }
 }
@@ -242,7 +242,8 @@ int inputValidation(int min, int max) {
 void Selection(vector<OrderItem> &order, int category) {
   int option;
   if (categories[category].items.empty()) {
-    cout << "Sorry there are no available main meals currently.\n";
+    cout << "Sorry there are no available " << categories[category].name
+         << " currently.\n";
     return;
   }
   do {
@@ -270,7 +271,7 @@ void Selection(vector<OrderItem> &order, int category) {
 vector<Topping> toppingSelection(const MenuItem &picked) {
   vector<Topping> choosenToppings;
   if (picked.toppings.empty()) {
-    cout << "\n\nNo avalible addition to this meal.\n\n";
+    cout << "\n\nNo available addition to this meal.\n\n";
     return choosenToppings;
   }
 
@@ -278,15 +279,15 @@ vector<Topping> toppingSelection(const MenuItem &picked) {
   int option;
   do {
     int counter = 1;
-    cout << "\n\n ==== Addition Menu ====\n";
-    cout << "This is " << toppingCounter << " Addition.\n";
+    cout << "\n\n ==== Topping Menu ====\n";
+    cout << "This is " << toppingCounter << " Topping.\n";
     for (const Topping t : picked.toppings) {
-      cout << counter << ". Addition name: " << t.name << " | ";
-      cout << "Addition price: " << t.price << endl;
+      cout << counter << ". Topping name: " << t.name << " | ";
+      cout << "Topping price: " << t.price << endl;
       counter++;
     }
-    cout << "Please enter an addition or 0 to leave: " << picked.toppings.size()
-         << ": ";
+    cout << "Please enter an addition or 0 to leave: ";
+
     option = inputValidation(0, picked.toppings.size());
     if (option != 0) {
       int index = option - 1;
@@ -352,12 +353,11 @@ void modifyItem(vector<OrderItem> &order, int index) {
 }
 
 void modifyItemQuantity(vector<OrderItem> &order, int index) {
-  int quantity;
   cout << "Please enter new quantity for " << order[index].name << ":";
   while (!(cin >> order[index].quantity) || order[index].quantity <= 0) {
     cin.clear();
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    cout << "Please enter a postive value: ";
+    cout << "Please enter a positive value: ";
   }
 }
 
@@ -390,9 +390,10 @@ void modifyItemTopping(vector<OrderItem> &order, int index) {
 }
 
 void modifyItemAddTop(vector<OrderItem> &order, int index) {
-  const MenuItem &picked = categories[Mains].items[order[index].originalIndex];
+  const MenuItem &picked =
+      categories[order[index].category].items[order[index].originalIndex];
   if (picked.toppings.empty()) {
-    cout << "\n\nNo avalible addition to this meal.\n\n";
+    cout << "\n\nNo available addition to this meal.\n\n";
     return;
   }
   int option;
@@ -407,7 +408,7 @@ void modifyItemAddTop(vector<OrderItem> &order, int index) {
 
 void modifyDelTop(vector<OrderItem> &order, int index) {
   if (order[index].choosenToppings.empty()) {
-    cout << "\n\nNo avalible addition to this meal.\n\n";
+    cout << "\n\nNo available addition to this meal.\n\n";
     return;
   }
   int option;
@@ -465,7 +466,7 @@ void saveOrder(vector<OrderItem> &order) {
   file.close();
 
   totalOrderPrice = 0;
-  cout << "\n\n==== YOUR RECIEPT ====\n";
+  cout << "\n\n==== YOUR RECEIPT ====\n";
   cout << fixed << showpoint << setprecision(2);
   for (size_t i = 0; i < order.size(); i++) {
     cout << "  " << order[i].quantity << " x " << order[i].name;
@@ -500,7 +501,7 @@ float orderItemPrice(vector<OrderItem> &order, int index) {
       totalPrice += order[index].choosenToppings[j].price;
     }
   }
-  return totalPrice;
+  return totalPrice * order[index].quantity;
 }
 
 void login() {
@@ -570,7 +571,8 @@ void adminMenu() {
   do {
     cout << "\n\n==== ADMIN MENU ====\n";
     cout << "1. Edit categories.\n";
-    cout << "2. Exit.\n";
+    cout << "2. Change login\n";
+    cout << "3. Exit.\n";
     cout << "Enter an option: ";
     option = inputValidation(1, 3);
     switch (option) {
@@ -578,9 +580,12 @@ void adminMenu() {
       editCategories();
       break;
     case 2:
+      changeLogin();
+      break;
+    case 3:
       break;
     }
-  } while (option != 2);
+  } while (option != 3);
 }
 
 void editCategories() {
@@ -622,11 +627,16 @@ void editCategoryAddItem(int categoryIndex) {
   cin.ignore(numeric_limits<streamsize>::max(), '\n');
   cout << "Please enter a name for the new item: ";
   getline(cin, newItem.name);
+  while (newItem.name.empty() || newItem.name.find(',') != string::npos ||
+         newItem.name[0] == '+') {
+    cout << "Name can't be empty, contain a comma or start with +. Try again: ";
+    getline(cin, newItem.name);
+  }
   cout << "Please enter a price for the new item: ";
   while (!(cin >> newItem.price) || newItem.price <= 0) {
     cin.clear();
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    cout << "Please enter a postive value: ";
+    cout << "Please enter a positive value: ";
   }
   categories[categoryIndex].items.push_back(newItem);
 }
@@ -670,7 +680,7 @@ void editCategoryItem(int categoryIndex, int index) {
       break;
     case 4:
       editCategoryItemDel(categoryIndex, index);
-      break;
+      return;
     }
   } while (option != 5);
 }
@@ -682,6 +692,10 @@ void editCategoryItemName(int categoryIndex, int index) {
   cin.ignore(numeric_limits<streamsize>::max(), '\n');
   cout << "Please enter a new name for this item: ";
   getline(cin, name);
+  while (name.empty() || name.find(',') != string::npos || name[0] == '+') {
+    cout << "Name can't be empty, contain a comma or start with +. Try again: ";
+    getline(cin, name);
+  }
   picked.name = name;
 }
 
@@ -716,11 +730,16 @@ void editCategoryItemAddTopping(int categoryIndex, int index) {
   cin.ignore(numeric_limits<streamsize>::max(), '\n');
   cout << "Please enter a name for the new topping: ";
   getline(cin, newTop.name);
+  while (newTop.name.empty() || newTop.name.find(',') != string::npos ||
+         newTop.name[0] == '+') {
+    cout << "Name can't be empty, contain a comma or start with +. Try again: ";
+    getline(cin, newTop.name);
+  }
   cout << "Please enter a price for the new topping: ";
   while (!(cin >> newTop.price) || newTop.price <= 0) {
     cin.clear();
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    cout << "Please enter a postive value: ";
+    cout << "Please enter a positive value: ";
   }
   picked.toppings.push_back(newTop);
 }
