@@ -75,8 +75,8 @@ float orderItemPrice(vector<OrderItem> &order, int index);
 
 // Admin menu
 void login();
+void changeLogin();
 void adminMenu();
-// TODO:
 void editCategoryMenu(int categoryIndex);
 void editCategoryAddItem(int categoryIndex);
 
@@ -503,7 +503,67 @@ float orderItemPrice(vector<OrderItem> &order, int index) {
   return totalPrice;
 }
 
-void login() {}
+void login() {
+  string user;
+  string pin;
+
+  ifstream inFile("admin.txt");
+  if (!inFile.is_open()) {
+    cout << "Error couldn't open the admin.txt";
+    return;
+  }
+  string tuser;
+  string tpassword;
+  inFile >> tuser >> tpassword;
+
+  inFile.close();
+
+  cout << "Enter username : ";
+  cin >> user;
+  cout << "Enter the password : ";
+  cin >> pin;
+  if (user != tuser || pin != tpassword) {
+    cout << "Incorrect username or password! \n";
+
+    return;
+  }
+  adminMenu();
+}
+
+void changeLogin() {
+  string newuser;
+  string olduser;
+  string newpass;
+  string oldpass;
+
+  cout << "Enter your old user name : ";
+  cin >> olduser;
+  cout << "Enter your old password : ";
+  cin >> oldpass;
+  cout << "Enter your new user : ";
+  cin >> newuser;
+  cout << "Enter your new password : ";
+  cin >> newpass;
+
+  ifstream inFile("admin.txt");
+  if (!inFile.is_open()) {
+    cout << "Error couldn't open the admin.txt";
+    return;
+  }
+  string tuser;
+  string tpassword;
+  inFile >> tuser >> tpassword;
+
+  inFile.close();
+
+  if (olduser != tuser || oldpass != tpassword) {
+    cout << "Wrong old username or old password";
+    return;
+  }
+  ofstream outFile("admin.txt");
+  outFile << newuser << " " << newpass;
+  outFile.close();
+}
 
 void adminMenu() {
   int option;
